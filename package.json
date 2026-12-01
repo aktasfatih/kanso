@@ -55,7 +55,7 @@
     "vue-router": "^5.5.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "@nextcloud/vite-config": "^2.2.0",
     "@playwright/test": "^1.65.1",
