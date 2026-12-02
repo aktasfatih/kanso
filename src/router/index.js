@@ -4,6 +4,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { resolveCardNavigation } from '../services/api.js'
 import { resolveCardRoute } from './cardNavigation.js'
+import { carryBoardFilterQuery } from './boardFilterQuery.js'
 
 const routes = [
 	{
@@ -111,4 +112,5 @@ export function configureCardNavigation(queryClient) {
 	navigationQueryClient = queryClient
 }
 
+router.beforeEach(carryBoardFilterQuery)
 router.beforeEach((to, from) => resolveCardRoute(to, from, navigationQueryClient, resolveCardNavigation))

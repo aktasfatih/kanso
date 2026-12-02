@@ -296,6 +296,9 @@ export function filterToQuery(ser) {
 	return q
 }
 
+/** Every route query key filterToQuery() can emit. */
+export const FILTER_QUERY_KEYS = ['fl', 'fa', 'fp', 'ft', 'fe', 'fo', 'fr', 'fd', 'fs', 'fw', 'fb', 'fk', 'fsd', 'fsc', 'fcm', 'far']
+
 /**
  * Decode URL query params back into a serialised filter object (inverse of
  * filterToQuery). Tolerant of missing / malformed params.
