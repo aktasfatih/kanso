@@ -421,7 +421,7 @@ msgid_plural "%n hours ago"
 msgstr[0] "%n ora fa"
 msgstr[1] "%n ore fa"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2741
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "%n ID copiato."
@@ -2151,6 +2151,7 @@ msgstr "Predefinito (nessun filtro)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Elimina"
 
@@ -2240,6 +2241,10 @@ msgstr "Elimina il tipo di revisione {title}"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Elimina regola"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "Eliminare il filtro salvato «{name}»?"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -5018,8 +5023,8 @@ msgstr "Scegli il colore del nuovo tipo di revisione"
 msgid "Pick on board"
 msgstr "Scegli sulla bacheca"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Fissa la bacheca"
 
@@ -6555,8 +6560,8 @@ msgstr "ha scollegato un file"
 msgid "Unmark as template"
 msgstr "Non usare più come modello"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Non fissare più la bacheca"
 

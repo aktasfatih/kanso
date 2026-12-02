@@ -481,6 +481,7 @@ OC.L10N.register(
     "Delete recurring card" : "Удалить повторяющуюся карточку",
     "Delete review type {title}" : "Удалить тип проверки {title}",
     "Delete rule" : "Удалить правило",
+    "Delete saved filter \"{name}\"?" : "Удалить сохранённый фильтр «{name}»?",
     "Delete selected" : "Удалить выбранные",
     "Delete template" : "Удалить шаблон",
     "Delete these sample cards whenever you like" : "Эти примеры карточек можно удалить в любой момент",

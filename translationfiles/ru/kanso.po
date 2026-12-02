@@ -445,7 +445,7 @@ msgstr[0] "%n час назад"
 msgstr[1] "%n часа назад"
 msgstr[2] "%n часов назад"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2741
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "Скопирован %n идентификатор."
@@ -2195,6 +2195,7 @@ msgstr "По умолчанию (без фильтра)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Удалить"
 
@@ -2284,6 +2285,10 @@ msgstr "Удалить тип проверки {title}"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Удалить правило"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "Удалить сохранённый фильтр «{name}»?"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -5069,8 +5074,8 @@ msgstr "Выберите цвет нового типа проверки"
 msgid "Pick on board"
 msgstr "Выбрать на доске"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Закрепить доску"
 
@@ -6609,8 +6614,8 @@ msgstr "отвязал файл"
 msgid "Unmark as template"
 msgstr "Снять отметку шаблона"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Открепить доску"
 

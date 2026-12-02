@@ -566,6 +566,7 @@
         "Delete recurring card": "删除重复卡片",
         "Delete review type {title}": "删除评审类型 {title}",
         "Delete rule": "删除规则",
+        "Delete saved filter \"{name}\"?": "删除已保存的筛选器“{name}”？",
         "Delete selected": "删除所选卡片",
         "Delete template": "删除模板",
         "Delete these sample cards whenever you like": "这些示例卡片可以随时删除",

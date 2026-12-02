@@ -421,7 +421,7 @@ msgid_plural "%n hours ago"
 msgstr[0] "vor %n Stunde"
 msgstr[1] "vor %n Stunden"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2741
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "%n ID kopiert."
@@ -2151,6 +2151,7 @@ msgstr "Standard (kein Filter)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Löschen"
 
@@ -2240,6 +2241,10 @@ msgstr "Review-Typ {title} löschen"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Regel löschen"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "Gespeicherten Filter \"{name}\" löschen?"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -5018,8 +5023,8 @@ msgstr "Farbe für neuen Review-Typ wählen"
 msgid "Pick on board"
 msgstr "Auf dem Board auswählen"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Board anheften"
 
@@ -6555,8 +6560,8 @@ msgstr "hat eine Dateiverknüpfung entfernt"
 msgid "Unmark as template"
 msgstr "Als Vorlage aufheben"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Board lösen"
 

@@ -481,6 +481,7 @@ OC.L10N.register(
     "Delete recurring card" : "Terugkerende kaart verwijderen",
     "Delete review type {title}" : "Reviewtype {title} verwijderen",
     "Delete rule" : "Regel verwijderen",
+    "Delete saved filter \"{name}\"?" : "Opgeslagen filter \"{name}\" verwijderen?",
     "Delete selected" : "Selectie verwijderen",
     "Delete template" : "Sjabloon verwijderen",
     "Delete these sample cards whenever you like" : "Verwijder deze voorbeeldkaarten wanneer je maar wilt",

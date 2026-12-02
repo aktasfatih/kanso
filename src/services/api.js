@@ -840,8 +840,8 @@ export const unassignBoardFromGroup = (boardId) =>
 	axios.delete(url(`/api/board-groups/boards/${boardId}`)).then((r) => r.data)
 
 // Saved filter views (#3407) — per-user, per-board named filter snapshots.
-export const fetchSavedFilters = (boardId) =>
-	axios.get(url(`/api/boards/${boardId}/saved-filters`)).then((r) => r.data)
+export const fetchAllSavedFilters = () =>
+	axios.get(url('/api/saved-filters')).then((r) => r.data?.filters ?? {})
 
 export const saveSavedFilter = (boardId, name, filter) =>
 	axios.put(url(`/api/boards/${boardId}/saved-filters`), { name, filter }).then((r) => r.data)
