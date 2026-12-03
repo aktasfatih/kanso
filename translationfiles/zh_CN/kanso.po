@@ -397,7 +397,7 @@ msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] "%n 小时前"
 
-#: src/views/BoardView.vue:2741
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "已复制 %n 个 ID。"
@@ -2859,6 +2859,7 @@ msgstr "删除评审类型失败。"
 msgid "Failed to delete rule."
 msgstr "删除规则失败。"
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr "删除筛选器失败。"

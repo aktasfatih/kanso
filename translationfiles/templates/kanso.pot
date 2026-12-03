@@ -420,7 +420,7 @@ msgid_plural "%n hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/BoardView.vue:2741
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] ""
@@ -2906,6 +2906,7 @@ msgstr ""
 msgid "Failed to delete rule."
 msgstr ""
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr ""

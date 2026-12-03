@@ -67,7 +67,7 @@ import PinIcon from 'vue-material-design-icons/Pin.vue'
 import PinOutlineIcon from 'vue-material-design-icons/PinOutline.vue'
 import FilterVariantIcon from 'vue-material-design-icons/FilterVariant.vue'
 import DeleteOutlineIcon from 'vue-material-design-icons/DeleteOutline.vue'
-import { filterToQuery, queryToFilter } from '../composables/useBoardFilters.js'
+import { canonicalFilter, filterToQuery, queryToFilter } from '../composables/useBoardFilters.js'
 
 const props = defineProps({
 	board: { type: Object, required: true },
@@ -87,12 +87,10 @@ const hrefFor = (location) => router.resolve(location).href
 const onThisBoard = computed(() => (route.name === 'board' || route.name === 'card-modal')
 	&& String(route.params.id) === String(props.board.id))
 
-const canonical = (query) => JSON.stringify(queryToFilter(query))
-
 const activeFilterName = computed(() => {
 	if (!onThisBoard.value) return ''
-	const current = canonical(route.query)
-	return props.savedFilters.find((view) => canonical(filterToQuery(view.filter ?? {})) === current)?.name ?? ''
+	const current = canonicalFilter(queryToFilter(route.query))
+	return props.savedFilters.find((view) => canonicalFilter(view.filter) === current)?.name ?? ''
 })
 
 const boardActive = computed(() => onThisBoard.value && activeFilterName.value === '')

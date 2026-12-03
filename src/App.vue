@@ -297,6 +297,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 import { computed, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { translate as t } from '@nextcloud/l10n'
+import { showError } from '@nextcloud/dialogs'
 import { getSettings, updateSettings } from './services/api.js'
 import { formatTaskBadge } from './services/myCardsFeed.js'
 import NcAppContent from '@nextcloud/vue/components/NcAppContent'
@@ -522,7 +523,9 @@ function toggleNavSection(key) {
 
 const savedFilters = useSavedFilters()
 function deleteSavedFilter({ boardId, name }) {
-	savedFilters.remove.mutate({ boardId, name })
+	savedFilters.remove.mutate({ boardId, name }, {
+		onError: (err) => showError(err?.response?.data?.error || t('kanso', 'Failed to delete the filter.')),
+	})
 }
 
 // A board's saved filters stay as the user last left them; untouched boards expand only while open.

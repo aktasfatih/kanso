@@ -41,3 +41,28 @@ test('a query-only change on the same path can clear the filter', () => {
 	assert.equal(carryBoardFilterQuery(board(7), board(7, { fs: 'open' })), undefined)
 	assert.equal(carryBoardFilterQuery(modal(7, 9), modal(7, 9, { fs: 'open' })), undefined)
 })
+
+async function routerOn(start, resolveCardNavigation) {
+	const { createRouter, createMemoryHistory } = await import('vue-router')
+	const { installNavigationGuards } = await import('../../src/router/guards.js')
+	const view = { render: () => null }
+	const router = createRouter({
+		history: createMemoryHistory(),
+		routes: [{ path: '/board/:id', name: 'board', component: view, children: [{ path: 'card/:cardId', name: 'card-modal', component: view }] }],
+	})
+	installNavigationGuards(router, () => undefined, resolveCardNavigation)
+	await router.push(start)
+	return router
+}
+
+test('a card that moved to another board opens there without the old board filter', async () => {
+	const router = await routerOn('/board/7?fl=1', async (cardId) => ({ cardId, boardId: 8 }))
+	await router.push({ name: 'card-modal', params: { id: '7', cardId: '9' } })
+	assert.equal(router.currentRoute.value.fullPath, '/board/8/card/9')
+})
+
+test('a card on the same board opens with the board filter through the real guards', async () => {
+	const router = await routerOn('/board/7?fl=1', async (cardId) => ({ cardId, boardId: 7 }))
+	await router.push({ name: 'card-modal', params: { id: '7', cardId: '9' } })
+	assert.equal(router.currentRoute.value.fullPath, '/board/7/card/9?fl=1')
+})

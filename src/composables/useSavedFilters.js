@@ -7,8 +7,7 @@ import {
 	saveSavedFilter as apiSave,
 	deleteSavedFilter as apiDelete,
 } from '../services/api.js'
-
-export const SAVED_FILTERS_QUERY_KEY = ['saved-filters']
+import { SAVED_FILTERS_QUERY_KEY, writeBoardSavedFilters } from './savedFiltersCache.js'
 
 /** The current user's named board filters for every board, keyed by board id. */
 export function useSavedFilters() {
@@ -20,15 +19,7 @@ export function useSavedFilters() {
 		refetchOnWindowFocus: true,
 	})
 
-	const setBoardList = (boardId, res) => {
-		const list = Array.isArray(res?.filters) ? res.filters : []
-		queryClient.setQueryData(SAVED_FILTERS_QUERY_KEY, (prev) => {
-			const next = { ...(prev ?? {}) }
-			if (list.length) next[String(boardId)] = list
-			else delete next[String(boardId)]
-			return next
-		})
-	}
+	const setBoardList = (boardId, res) => writeBoardSavedFilters(queryClient, boardId, res)
 
 	const save = useMutation({
 		mutationFn: ({ boardId, name, filter }) => apiSave(boardId, name, filter),

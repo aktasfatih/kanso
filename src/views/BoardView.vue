@@ -732,6 +732,7 @@ import {
 	FILTER_QUERY_KEYS,
 	queryToFilter,
 	filterIsEmpty,
+	canonicalFilter,
 } from '../composables/useBoardFilters.js'
 import { useSavedFilters } from '../composables/useSavedFilters.js'
 import BoardSettingsModal from '../components/BoardSettingsModal.vue'
@@ -1556,9 +1557,7 @@ const filterError = ref('')
 
 const activeSavedName = computed(() => {
 	const current = JSON.stringify(serializeFilter(filterState))
-	const match = savedFilters.value.find(
-		(v) => JSON.stringify(v.filter ?? {}) === current,
-	)
+	const match = savedFilters.value.find((v) => canonicalFilter(v.filter) === current)
 	return match?.name ?? ''
 })
 
