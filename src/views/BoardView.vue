@@ -761,7 +761,7 @@ import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/ad
 import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge'
 import { autoScrollForElements } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/element'
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine'
-import { NEST_ENABLED } from '../services/cardNesting.js'
+import { NEST_ENABLED, REORDER_ENABLED } from '../services/cardNesting.js'
 import { CARD_FEATURES, normalizeCardFeatures } from '../services/cardFeatures.js'
 import { BOARD_CAN_EDIT } from '../services/boardPermissions.js'
 import { relationPicker, finishRelationPick, clearRelationPick } from '../services/relationPicker.js'
@@ -823,8 +823,8 @@ const viewModeLabel = computed(() => ({
 
 // Display sort - a VIEW-ONLY reorder of how cards render within each stack. Never
 // rewrites sort keys; 'manual' is the persisted fractional order. Persisted per
-// board per user. While a non-manual sort is active, card drag-reorder is
-// suppressed (see the card onDrop guard) so manual order is preserved.
+// board per user. While a non-manual sort is active, a card drop can change the
+// card's column but never its place in the manual order.
 const SORT_MODES = ['manual', 'priority', 'due', 'title', 'updated', 'estimate']
 // Each non-manual mode has a "natural" default direction (the intuitive first
 // orientation): priority urgent-first, due soonest-first, title A→Z, estimate
@@ -1095,11 +1095,12 @@ const { enqueueMove, lastError: moveError, dismissError: dismissMoveError } = us
 const { setParent: setCardParent } = useCardHierarchy(boardId)
 
 // Drag-to-nest is offered only on this board's own surfaces, and only while the
-// display sort is manual — the card monitor below discards card drops in every
-// other sort mode, so an affordance there would promise a nest that never runs.
+// display sort is manual — other sort modes only accept column moves, so an
+// affordance there would promise a nest that never runs.
 // CardTile / BoardListView inject this; anything without a provider (a
 // cross-board View, which has no card monitor at all) gets `false`.
 provide(NEST_ENABLED, computed(() => sortMode.value === 'manual'))
+provide(REORDER_ENABLED, computed(() => sortMode.value === 'manual'))
 
 // Built-in card sections this board's manager left switched on (#5894). Tiles
 // and list rows inject it rather than take a prop, so it reaches CardTile
@@ -1624,6 +1625,25 @@ watch(() => route.query, () => {
 }, { deep: true })
 
 const bySortKey = (a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0)
+
+// Where a card moved under a non-manual sort lands in the target stack's manual
+// order: wherever a new card would. Hidden (filtered-out) cards count, so the
+// anchor is the stack's true end.
+function manualOrderPlacement(cardId, stackId) {
+	const stackCards = (boardData.value?.cards ?? [])
+		.filter((c) => c.stackId === stackId && !c.archived && c.id !== cardId)
+		.sort(bySortKey)
+	if (stackCards.length === 0) return { afterCardId: null, optimisticKey: initial() }
+	const onTop = boardData.value?.board?.newCardsOnTop === true
+	const anchor = onTop ? stackCards[0] : stackCards[stackCards.length - 1]
+	let optimisticKey
+	try {
+		optimisticKey = onTop ? before(anchor.sortKey) : after(anchor.sortKey)
+	} catch {
+		optimisticKey = anchor.sortKey
+	}
+	return { afterCardId: onTop ? null : anchor.id, optimisticKey }
+}
 
 const sortedStacks = computed(() => {
 	if (!boardData.value?.stacks) return []
@@ -2251,9 +2271,6 @@ onMounted(() => {
 			canMonitor: ({ source }) => source.data.type === 'card',
 			onDrop({ source, location }) {
 				if (relationPicking.value) return
-				// A non-manual display sort is view-only - dropping must not rewrite
-				// the fractional order, so ignore card drops until Manual is active.
-				if (sortMode.value !== 'manual') return
 				const { cardId, stackId: sourceStackId } = source.data
 				// The dragged card's current parent (#5885). Rides the drag payload so
 				// a drop can tell "nest under X" from "take this sub-card out".
@@ -2279,6 +2296,20 @@ onMounted(() => {
 				const sourceLaneKey = source.data.laneKey ?? ''
 				const targetLaneKey = (cardTarget?.data.laneKey ?? columnTarget?.data.laneKey) ?? ''
 				if (sourceLaneKey !== targetLaneKey) return
+
+				if (sortMode.value !== 'manual') {
+					const sortedTargetStackId = (cardTarget ?? columnTarget)?.data.stackId
+					if (sortedTargetStackId == null || sortedTargetStackId === sourceStackId) return
+					applyCardDrop({
+						cardId,
+						sourceParentId,
+						parentChange: null,
+						move: { cardId, targetStackId: sortedTargetStackId, ...manualOrderPlacement(cardId, sortedTargetStackId) },
+					}).catch(() => {
+						showWarning(t('kanso', 'Failed to move card. Please try again.'))
+					})
+					return
+				}
 
 				// Nest branch (#5885): the pointer was in the target card's centre
 				// band, which only offers itself when the server would accept the

@@ -110,3 +110,103 @@ test('Last updated sorts newest first, persists direction, and follows remote up
 		await api.delete(`/boards/${board.id}`).catch(() => {})
 	}
 })
+
+test.describe('Dragging under a non-manual sort', () => {
+	const state = { boardId: 0, todo: 0, done: 0, cards: {} }
+
+	const keysOf = async () => {
+		const board = await api.get(`/boards/${state.boardId}`)
+		return Object.fromEntries(board.cards.map((c) => [c.title, { stackId: c.stackId, sortKey: c.sortKey }]))
+	}
+
+	async function drag(page, source, target, { release = true } = {}) {
+		const from = await source.boundingBox()
+		const to = await target.boundingBox()
+		const [sx, sy] = [from.x + from.width / 2, from.y + from.height / 2]
+		const [tx, ty] = [to.x + to.width / 2, to.y + to.height * 0.2]
+		await page.mouse.move(sx, sy)
+		await page.mouse.down()
+		for (let i = 1; i <= 15; i++) {
+			await page.mouse.move(sx + (tx - sx) * (i / 15), sy + (ty - sy) * (i / 15))
+			await page.waitForTimeout(20)
+		}
+		await page.waitForTimeout(150)
+		if (release) await page.mouse.up()
+	}
+
+	test.beforeAll(async () => {
+		const board = await api.post('/boards', { title: 'SortedDrag ' + Date.now() })
+		state.boardId = board.id
+		await api.patch(`/boards/${board.id}`, { newCardsOnTop: false })
+		state.todo = (await api.post('/stacks', { boardId: board.id, title: 'To do' })).id
+		state.done = (await api.post('/stacks', { boardId: board.id, title: 'Done' })).id
+		const make = async (stackId, title, priority) => {
+			const card = await api.post('/cards', { stackId, title })
+			await api.patch(`/cards/${card.id}`, { priority })
+			state.cards[title] = card.id
+		}
+		await make(state.todo, 'Low', 1)
+		await make(state.todo, 'Medium', 2)
+		await make(state.todo, 'High', 3)
+		await make(state.done, 'Done none', 0)
+		await make(state.done, 'Done urgent', 4)
+	})
+
+	test.afterAll(async () => {
+		if (state.boardId) await api.delete(`/boards/${state.boardId}`).catch(() => {})
+	})
+
+	test('a card moves to another column, renders in sort order and joins the end of the manual order', async ({ page }) => {
+		await ncLogin(page)
+		await page.evaluate((id) => {
+			localStorage.setItem(`kanso.viewMode.${id}`, 'board')
+			localStorage.setItem(`kanso.sortMode.${id}`, 'priority')
+			localStorage.removeItem(`kanso.sortDir.${id}`)
+		}, state.boardId)
+		await page.goto(`${BASE}/index.php/apps/kanso#/board/${state.boardId}`)
+		const todo = page.locator('.stack-column').nth(0)
+		const done = page.locator('.stack-column').nth(1)
+		const tiles = (col) => col.locator('.card-tile-wrap .card-tile')
+		const titles = async (col) => (await tiles(col).locator('.card-tile__title').allTextContents()).map((s) => s.trim())
+		await expect.poll(() => titles(done)).toEqual(['Done urgent', 'Done none'])
+
+		const before = await keysOf()
+		await drag(page, tiles(todo).filter({ hasText: 'Low' }), tiles(done).filter({ hasText: 'Done urgent' }))
+
+		await expect.poll(() => titles(done)).toEqual(['Done urgent', 'Low', 'Done none'])
+		await expect.poll(async () => (await keysOf()).Low.stackId).toBe(state.done)
+		const after = await keysOf()
+		expect(after.Low.sortKey > after['Done urgent'].sortKey).toBe(true)
+		for (const title of ['Medium', 'High', 'Done none', 'Done urgent']) expect(after[title]).toEqual(before[title])
+
+		await api.patch(`/boards/${state.boardId}`, { newCardsOnTop: true })
+		await page.reload()
+		await expect.poll(() => titles(done)).toEqual(['Done urgent', 'Low', 'Done none'])
+		await drag(page, tiles(todo).filter({ hasText: 'Medium' }), tiles(done).filter({ hasText: 'Done none' }))
+		await expect.poll(async () => (await keysOf()).Medium.stackId).toBe(state.done)
+		const onTop = await keysOf()
+		expect(onTop.Medium.sortKey < onTop['Done none'].sortKey).toBe(true)
+		await expect.poll(() => titles(done)).toEqual(['Done urgent', 'Medium', 'Low', 'Done none'])
+	})
+
+	test('a drop inside the same column changes nothing and offers no insert line', async ({ page }) => {
+		await ncLogin(page)
+		await page.evaluate((id) => localStorage.setItem(`kanso.sortMode.${id}`, 'priority'), state.boardId)
+		await page.goto(`${BASE}/index.php/apps/kanso#/board/${state.boardId}`)
+		const done = page.locator('.stack-column').nth(1)
+		const tile = (title) => done.locator('.card-tile-wrap .card-tile').filter({ hasText: title })
+		await expect(tile('Done none')).toBeVisible()
+
+		const before = await keysOf()
+		const moves = []
+		page.on('request', (r) => { if (r.method() === 'POST' && /\/api\/cards\/\d+\/move/.test(r.url())) moves.push(r.url()) })
+
+		await drag(page, tile('Done none'), tile('Done urgent'), { release: false })
+		await expect(page.locator('.card-tile__drop-line')).toHaveCount(0)
+		await page.mouse.up()
+		await page.waitForTimeout(500)
+
+		expect(moves).toEqual([])
+		expect(await keysOf()).toEqual(before)
+	})
+})

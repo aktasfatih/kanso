@@ -291,7 +291,7 @@ import { cssColor, readableColor } from '../services/color.js'
 import { humanId } from '../services/humanId.js'
 import { formatCardDate } from '../utils/dateDisplay.js'
 import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge'
-import { buildCardDragData, buildCardDropData, NEST_ENABLED } from '../services/cardNesting.js'
+import { buildCardDragData, buildCardDropData, NEST_ENABLED, REORDER_ENABLED } from '../services/cardNesting.js'
 import { useCardFeatures } from '../services/cardFeatures.js'
 import { displayEstimate } from '../services/estimateScales.js'
 import { useBoardCanEdit } from '../services/boardPermissions.js'
@@ -387,6 +387,7 @@ let cleanup = () => {}
 // board that owns the card drag monitor and is in manual sort; defaults to
 // false everywhere else so no dead affordance is ever rendered.
 const nestEnabled = inject(NEST_ENABLED, computed(() => false))
+const reorderEnabled = inject(REORDER_ENABLED, computed(() => true))
 
 // Built-in card sections this board still shows (#5894). Injected, not a
 // prop, so it reaches the tile through StackColumn / SwimlaneRow untouched;
@@ -450,7 +451,7 @@ onMounted(() => {
 			onDrag: ({ self }) => {
 				const nesting = self.data.dropMode === 'nest'
 				if (isNestTarget.value !== nesting) isNestTarget.value = nesting
-				closestEdge.value = nesting ? null : extractClosestEdge(self.data)
+				closestEdge.value = nesting || !reorderEnabled.value ? null : extractClosestEdge(self.data)
 			},
 			onDragLeave: () => { closestEdge.value = null; isNestTarget.value = false },
 			onDrop: () => { closestEdge.value = null; isNestTarget.value = false },
