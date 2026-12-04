@@ -11,6 +11,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This file is generated from Conventional Commits by semantic-release — do not edit by hand.
 
+# [0.49.0](https://github.com/aktasfatih/kanso/compare/v0.48.0...v0.49.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production group across 1 directory with 10 updates ([f7fe5f3](https://github.com/aktasfatih/kanso/commit/f7fe5f31d1307b3e697aaab675ca116a11cd01e5))
+* **deps:** bump the npm-production group with 8 updates ([1213f2b](https://github.com/aktasfatih/kanso/commit/1213f2b8563ae7363147331c336707c2146a4cc1))
+* keep the board filter when opening and closing a card ([d4059d9](https://github.com/aktasfatih/kanso/commit/d4059d993b9b28eae4507223ce2c7536ad0f5aed))
+
+
+### Features
+
+* list saved filters under their board in the sidebar ([90d4913](https://github.com/aktasfatih/kanso/commit/90d49136b42dc13bb18bc2af7b0e5ea8e0facb93))
+
 # [0.48.0](https://github.com/aktasfatih/kanso/compare/v0.47.0...v0.48.0) (2026-11-21)
 
 
