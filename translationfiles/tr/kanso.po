@@ -421,7 +421,7 @@ msgid_plural "%n hours ago"
 msgstr[0] "%n saat önce"
 msgstr[1] "%n saat önce"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "%n kimlik kopyalandı."
@@ -2151,6 +2151,7 @@ msgstr "Varsayılan (filtresiz)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Sil"
 
@@ -2240,6 +2241,10 @@ msgstr "{title} inceleme türünü sil"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Kuralı sil"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "\"{name}\" kayıtlı filtresi silinsin mi?"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -2902,6 +2907,7 @@ msgstr "İnceleme türü silinemedi."
 msgid "Failed to delete rule."
 msgstr "Kural silinemedi."
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr "Filtre silinemedi."
@@ -5018,8 +5024,8 @@ msgstr "Yeni inceleme türü için renk seç"
 msgid "Pick on board"
 msgstr "Panodan seç"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Panoyu sabitle"
 
@@ -6555,8 +6561,8 @@ msgstr "bir dosya bağlantısını kaldırdı"
 msgid "Unmark as template"
 msgstr "Şablon işaretini kaldır"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Pano sabitlemesini kaldır"
 

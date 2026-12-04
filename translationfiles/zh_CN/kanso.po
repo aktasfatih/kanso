@@ -397,7 +397,7 @@ msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] "%n 小时前"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "已复制 %n 个 ID。"
@@ -2107,6 +2107,7 @@ msgstr "默认（不筛选）"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "删除"
 
@@ -2196,6 +2197,10 @@ msgstr "删除评审类型 {title}"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "删除规则"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "删除已保存的筛选器“{name}”？"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -2854,6 +2859,7 @@ msgstr "删除评审类型失败。"
 msgid "Failed to delete rule."
 msgstr "删除规则失败。"
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr "删除筛选器失败。"
@@ -4967,8 +4973,8 @@ msgstr "为新评审类型选择颜色"
 msgid "Pick on board"
 msgstr "在看板上选择"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "置顶看板"
 
@@ -6501,8 +6507,8 @@ msgstr "取消关联了一个文件"
 msgid "Unmark as template"
 msgstr "取消标记为模板"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "取消置顶看板"
 

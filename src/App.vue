@@ -169,53 +169,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 								<NcCounterBubble :count="group.boards.length" />
 							</template>
 							<template #default>
-								<NcAppNavigationItem
+								<NavBoardItem
 									v-for="board in group.boards"
 									:key="board.id"
-									:name="board.title"
-									:to="{ name: 'board', params: { id: String(board.id) } }"
-									:active="isBoardActive(board.id)">
-									<template #icon>
-										<span
-											class="app-nav__board-dot"
-											:style="{ background: board.color ? '#' + board.color : 'var(--color-primary-element)' }" />
-									</template>
-									<template #actions>
-										<NcActionButton close-after-click @click="togglePin(board)">
-											<template #icon>
-												<PinIcon v-if="board.pinned" :size="20" />
-												<PinOutlineIcon v-else :size="20" />
-											</template>
-											{{ board.pinned ? t('kanso', 'Unpin board') : t('kanso', 'Pin board') }}
-										</NcActionButton>
-									</template>
-								</NcAppNavigationItem>
+									:board="board"
+									:saved-filters="savedFilters.forBoard(board.id)"
+									:open="isBoardOpen(board.id)"
+									@update:open="(open) => setBoardOpen(board.id, open)"
+									@toggle-pin="togglePin"
+									@delete-filter="deleteSavedFilter" />
 								<p v-if="group.boards.length === 0" class="app-nav__folder-empty">
 									{{ t('kanso', 'No boards in this folder') }}
 								</p>
 							</template>
 						</NcAppNavigationItem>
-						<NcAppNavigationItem
+						<NavBoardItem
 							v-for="board in ungroupedBoards"
 							:key="board.id"
-							:name="board.title"
-							:to="{ name: 'board', params: { id: String(board.id) } }"
-							:active="isBoardActive(board.id)">
-							<template #icon>
-								<span
-									class="app-nav__board-dot"
-									:style="{ background: board.color ? '#' + board.color : 'var(--color-primary-element)' }" />
-							</template>
-							<template #actions>
-								<NcActionButton close-after-click @click="togglePin(board)">
-									<template #icon>
-										<PinIcon v-if="board.pinned" :size="20" />
-										<PinOutlineIcon v-else :size="20" />
-									</template>
-									{{ board.pinned ? t('kanso', 'Unpin board') : t('kanso', 'Pin board') }}
-								</NcActionButton>
-							</template>
-						</NcAppNavigationItem>
+							:board="board"
+							:saved-filters="savedFilters.forBoard(board.id)"
+							:open="isBoardOpen(board.id)"
+							@update:open="(open) => setBoardOpen(board.id, open)"
+							@toggle-pin="togglePin"
+							@delete-filter="deleteSavedFilter" />
 					</template>
 				</NcAppNavigationItem>
 			</template>
@@ -321,6 +297,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 import { computed, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { translate as t } from '@nextcloud/l10n'
+import { showError } from '@nextcloud/dialogs'
 import { getSettings, updateSettings } from './services/api.js'
 import { formatTaskBadge } from './services/myCardsFeed.js'
 import NcAppContent from '@nextcloud/vue/components/NcAppContent'
@@ -336,6 +313,7 @@ import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwit
 import NcContent from '@nextcloud/vue/components/NcContent'
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
 import CommandPalette from './components/CommandPalette.vue'
+import NavBoardItem from './components/NavBoardItem.vue'
 import { COMMAND_PALETTE_OPEN } from './services/commandPalette.js'
 import ViewDashboardIcon from 'vue-material-design-icons/ViewDashboard.vue'
 import FormatListChecksIcon from 'vue-material-design-icons/FormatListChecks.vue'
@@ -344,7 +322,6 @@ import BellOutlineIcon from 'vue-material-design-icons/BellOutline.vue'
 import FolderMultipleOutlineIcon from 'vue-material-design-icons/FolderMultipleOutline.vue'
 import FolderOutlineIcon from 'vue-material-design-icons/FolderOutline.vue'
 import PinIcon from 'vue-material-design-icons/Pin.vue'
-import PinOutlineIcon from 'vue-material-design-icons/PinOutline.vue'
 import FilterVariantIcon from 'vue-material-design-icons/FilterVariant.vue'
 import PlusIcon from 'vue-material-design-icons/Plus.vue'
 import PencilOutlineIcon from 'vue-material-design-icons/PencilOutline.vue'
@@ -360,6 +337,7 @@ import { useMyWorkBadges } from './composables/useMyWorkBadges.js'
 import { useViews } from './composables/useViews.js'
 import { useEditorPrefs } from './composables/useEditorPrefs.js'
 import { useCardPrefs } from './composables/useCardPrefs.js'
+import { useSavedFilters } from './composables/useSavedFilters.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -543,9 +521,34 @@ function toggleNavSection(key) {
 	})
 }
 
-function isBoardActive(boardId) {
-	return (route.name === 'board' || route.name === 'card-modal')
-		&& String(route.params.id) === String(boardId)
+const savedFilters = useSavedFilters()
+function deleteSavedFilter({ boardId, name }) {
+	savedFilters.remove.mutate({ boardId, name }, {
+		onError: (err) => showError(err?.response?.data?.error || t('kanso', 'Failed to delete the filter.')),
+	})
+}
+
+// A board's saved filters stay as the user last left them; untouched boards expand only while open.
+const BOARD_OPEN_KEY = 'kanso.navBoardOpen'
+function loadBoardOpen() {
+	try {
+		const saved = JSON.parse(localStorage.getItem(BOARD_OPEN_KEY) ?? '{}')
+		return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}
+	} catch {
+		return {}
+	}
+}
+const boardOpen = ref(loadBoardOpen())
+const currentBoardId = computed(() => ((route.name === 'board' || route.name === 'card-modal') ? String(route.params.id) : null))
+function isBoardOpen(boardId) {
+	const id = String(boardId)
+	return typeof boardOpen.value[id] === 'boolean' ? boardOpen.value[id] : id === currentBoardId.value
+}
+function setBoardOpen(boardId, open) {
+	boardOpen.value = { ...boardOpen.value, [String(boardId)]: open }
+	try {
+		localStorage.setItem(BOARD_OPEN_KEY, JSON.stringify(boardOpen.value))
+	} catch { /* per-browser convenience only */ }
 }
 const isMyTasksActive = computed(() => route.name === 'my-cards')
 const isMyReviewsActive = computed(() => route.name === 'my-reviews')

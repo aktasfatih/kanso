@@ -421,7 +421,7 @@ msgid_plural "%n hours ago"
 msgstr[0] "hace %n hora"
 msgstr[1] "hace %n horas"
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "%n identificador copiado."
@@ -2151,6 +2151,7 @@ msgstr "Predeterminado (sin filtro)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -2240,6 +2241,10 @@ msgstr "Eliminar el tipo de revisión {title}"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Eliminar la regla"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr "¿Eliminar el filtro guardado «{name}»?"
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -2902,6 +2907,7 @@ msgstr "Error al eliminar el tipo de revisión."
 msgid "Failed to delete rule."
 msgstr "Error al eliminar la regla."
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr "Error al eliminar el filtro."
@@ -5018,8 +5024,8 @@ msgstr "Elegir el color del nuevo tipo de revisión"
 msgid "Pick on board"
 msgstr "Elegir en el tablero"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Fijar el tablero"
 
@@ -6555,8 +6561,8 @@ msgstr "ha desenlazado un archivo"
 msgid "Unmark as template"
 msgstr "Dejar de marcar como plantilla"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Dejar de fijar el tablero"
 

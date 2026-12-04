@@ -420,7 +420,7 @@ msgid_plural "%n hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/BoardView.vue:2760
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] ""
@@ -2150,6 +2150,7 @@ msgstr ""
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr ""
 
@@ -2238,6 +2239,10 @@ msgstr ""
 
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
+msgstr ""
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
 msgstr ""
 
 #: src/components/BulkActionBar.vue
@@ -2901,6 +2906,7 @@ msgstr ""
 msgid "Failed to delete rule."
 msgstr ""
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr ""
@@ -5017,8 +5023,8 @@ msgstr ""
 msgid "Pick on board"
 msgstr ""
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr ""
 
@@ -6554,8 +6560,8 @@ msgstr ""
 msgid "Unmark as template"
 msgstr ""
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr ""
 

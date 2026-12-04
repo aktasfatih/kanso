@@ -61,6 +61,14 @@ class SavedFilterController extends Controller {
 	}
 
 	/**
+	 * Every board's saved filters for the current user, keyed by board id.
+	 */
+	#[NoAdminRequired]
+	public function all(): JSONResponse {
+		return $this->respond(fn (): JSONResponse => new JSONResponse(['filters' => (object)$this->readAll()]));
+	}
+
+	/**
 	 * List the current user's saved filters for one board, in insertion order.
 	 */
 	#[NoAdminRequired]

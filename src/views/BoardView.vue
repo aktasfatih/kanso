@@ -729,14 +729,12 @@ import {
 	applyFilter,
 	makePredicate,
 	filterToQuery,
+	FILTER_QUERY_KEYS,
 	queryToFilter,
 	filterIsEmpty,
+	canonicalFilter,
 } from '../composables/useBoardFilters.js'
-import {
-	fetchSavedFilters as apiFetchSavedFilters,
-	saveSavedFilter as apiSaveSavedFilter,
-	deleteSavedFilter as apiDeleteSavedFilter,
-} from '../services/api.js'
+import { useSavedFilters } from '../composables/useSavedFilters.js'
 import BoardSettingsModal from '../components/BoardSettingsModal.vue'
 import ManageTemplatesModal from '../components/ManageTemplatesModal.vue'
 import BoardAttachmentsModal from '../components/BoardAttachmentsModal.vue'
@@ -1552,36 +1550,21 @@ const filterPredicate = computed(() => makePredicate(filterState, Date.now()))
 const filterActive = computed(() => !filterIsEmpty(serializeFilter(filterState)))
 
 // ── Saved views (#3407) ───────────────────────────────────────────────────────
-// Per-user, per-board named filter snapshots persisted in NC user config.
-const savedFilters = ref([])
+// Per-user, per-board named filter snapshots; the sidebar lists them from the same cache.
+const savedFiltersQuery = useSavedFilters()
+const savedFilters = computed(() => savedFiltersQuery.forBoard(boardId.value))
 const filterError = ref('')
 
-// Load this board's saved views once the board id is known / changes.
-watch(boardId, async (id) => {
-	savedFilters.value = []
-	if (!id) return
-	try {
-		const res = await apiFetchSavedFilters(id)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
-	} catch { /* non-fatal: saved views just stay empty */ }
-}, { immediate: true })
-
-// The name of the saved view the current filter equals (for the highlight), or
-// '' when the live filter matches no saved view.
 const activeSavedName = computed(() => {
 	const current = JSON.stringify(serializeFilter(filterState))
-	const match = savedFilters.value.find(
-		(v) => JSON.stringify(v.filter ?? {}) === current,
-	)
+	const match = savedFilters.value.find((v) => canonicalFilter(v.filter) === current)
 	return match?.name ?? ''
 })
 
 async function handleSaveFilter(name) {
 	filterError.value = ''
-	const filter = serializeFilter(filterState)
 	try {
-		const res = await apiSaveSavedFilter(props.id, name, filter)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
+		await savedFiltersQuery.save.mutateAsync({ boardId: props.id, name, filter: serializeFilter(filterState) })
 	} catch (err) {
 		filterError.value = err?.response?.data?.error || t('kanso', 'Failed to save the filter.')
 	}
@@ -1589,14 +1572,12 @@ async function handleSaveFilter(name) {
 
 function handleApplySavedFilter(view) {
 	applyFilter(filterState, view?.filter ?? {})
-	// The filterState watcher below reflects it into the URL.
 }
 
 async function handleDeleteSavedFilter(name) {
 	filterError.value = ''
 	try {
-		const res = await apiDeleteSavedFilter(props.id, name)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
+		await savedFiltersQuery.remove.mutateAsync({ boardId: props.id, name })
 	} catch (err) {
 		filterError.value = err?.response?.data?.error || t('kanso', 'Failed to delete the filter.')
 	}
@@ -1609,7 +1590,6 @@ async function handleDeleteSavedFilter(name) {
 // edit propagates exactly one hop and then settles. Only the filter keys (one
 // per filter dimension, matching filterToQuery / FILTER_QUERY_KEYS) are owned
 // here; other query params are preserved untouched.
-const FILTER_QUERY_KEYS = ['fl', 'fa', 'fp', 'ft', 'fe', 'fo', 'fr', 'fd', 'fs', 'fw', 'fb', 'fk', 'fsd', 'fsc', 'fcm', 'far']
 
 // Apply the URL's filter params onto the state (shared link / back-forward).
 function applyUrlToFilter() {

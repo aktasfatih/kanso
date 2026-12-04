@@ -609,6 +609,7 @@
         "Delete recurring card": "Supprimer la carte récurrente",
         "Delete review type {title}": "Supprimer le type de revue {title}",
         "Delete rule": "Supprimer la règle",
+        "Delete saved filter \"{name}\"?": "Supprimer le filtre enregistré « {name} » ?",
         "Delete selected": "Supprimer la sélection",
         "Delete template": "Supprimer le modèle",
         "Delete these sample cards whenever you like": "Supprimez ces cartes d'exemple quand vous voulez",
