@@ -216,7 +216,7 @@ test.describe('Member Comment permission', () => {
 		await ncLogin(page)
 		await openSharing(page, state.boardId)
 		const entry = page.locator('.sharing__entry', { hasText: peer.user })
-		const comment = entry.getByLabel('Comment', { exact: true })
+		const comment = entry.getByLabel('Can comment', { exact: true })
 		const edit = entry.getByLabel('Edit', { exact: true })
 		await toggleGrant(page, comment, true, state.boardId, state.aclId)
 		await expect(comment).toBeChecked()
@@ -274,9 +274,9 @@ test.describe('Member Comment permission', () => {
 			await ncLogin(page, peer)
 			await openSharing(page, state.boardId)
 			const entry = page.locator('.sharing__entry', { hasText: peer.user })
-			await expect(entry.getByLabel('Comment', { exact: true })).toBeDisabled()
+			await expect(entry.getByLabel('Can comment', { exact: true })).toBeDisabled()
 			await expect(entry.getByLabel('Edit', { exact: true })).toBeDisabled()
-			await expect(entry.getByLabel('Comment', { exact: true })).not.toBeChecked()
+			await expect(entry.getByLabel('Can comment', { exact: true })).not.toBeChecked()
 		} finally {
 			await context.close()
 		}
