@@ -53,11 +53,14 @@ import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/clos
  *
  * Only a board that owns the card drag monitor AND is in manual sort provides
  * it as true. A cross-board View renders the same CardTile but has no monitor,
- * and a due-date / priority sort ignores card drops entirely — offering the
+ * and a non-manual display sort only accepts column moves — offering the
  * centre band there would promise a nest that silently never happens. Absent
  * provider ⇒ false, so every surface is opt-in.
  */
 export const NEST_ENABLED = Symbol('kanso:nestEnabled')
+
+/** Injection key for "a card drop lands at the pointed-at edge". Absent provider ⇒ true. */
+export const REORDER_ENABLED = Symbol('kanso:reorderEnabled')
 
 /**
  * Share of the row height given to the centre "nest" band.
