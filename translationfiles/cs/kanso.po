@@ -779,7 +779,7 @@ msgstr "Kartu lze označit jako hotovou až po schválení všech vyžádaných 
 
 #: src/components/CardDetail.vue
 msgid "All requested reviews must be approved before this card can be marked done. Waiting on {names}."
-msgstr "Kartu lze označit jako hotovou až po schválení všech vyžádaných kontrol. Zbývá schválení od: {names}."
+msgstr "Kartu lze označit jako hotovou až po schválení všech vyžádaných kontrol. Zbývající kontrolující: {names}."
 
 #: src/views/MyCardsView.vue
 msgid "All statuses"

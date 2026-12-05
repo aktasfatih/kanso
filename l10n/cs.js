@@ -157,7 +157,7 @@ OC.L10N.register(
     "All due dates" : "Všechny termíny",
     "All issues" : "Všechny úlohy",
     "All requested reviews must be approved before this card can be marked done." : "Kartu lze označit jako hotovou až po schválení všech vyžádaných kontrol.",
-    "All requested reviews must be approved before this card can be marked done. Waiting on {names}." : "Kartu lze označit jako hotovou až po schválení všech vyžádaných kontrol. Zbývá schválení od: {names}.",
+    "All requested reviews must be approved before this card can be marked done. Waiting on {names}." : "Kartu lze označit jako hotovou až po schválení všech vyžádaných kontrol. Zbývající kontrolující: {names}.",
     "All statuses" : "Všechny stavy",
     "Allow AI actors" : "Povolit uvádění nástrojů AI",
     "An opened merge request on a kanso-<id> branch or naming a card reference in its title moves matching cards to Review; merging moves them to Done. Linked issues move to Done when closed and In progress when reopened." : "Otevření merge requestu ve větvi kanso-<id> nebo s identifikátorem karty v názvu přesune odpovídající karty do sloupce Kontrola. Jeho sloučení je přesune do sloupce Hotovo. Uzavření propojených úloh přesune karty do sloupce Hotovo. Opětovné otevření úloh je vrátí do sloupce Rozpracováno.",
