@@ -58,6 +58,7 @@ return [
 		// Per-user, per-board saved filter views (#3407). Personal preference in
 		// user config, keyed by board id; the {name} path segment identifies a
 		// view for deletion (URL-encoded by the client).
+		['name' => 'savedFilter#all', 'url' => '/api/saved-filters', 'verb' => 'GET'],
 		['name' => 'savedFilter#index', 'url' => '/api/boards/{boardId}/saved-filters', 'verb' => 'GET'],
 		['name' => 'savedFilter#create', 'url' => '/api/boards/{boardId}/saved-filters', 'verb' => 'PUT'],
 		['name' => 'savedFilter#destroy', 'url' => '/api/boards/{boardId}/saved-filters/{name}', 'verb' => 'DELETE'],

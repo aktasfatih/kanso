@@ -139,3 +139,10 @@ test('useFilterCount() counts every dimension', () => {
 			`useFilterCount() does not count the "${key}" dimension`)
 	}
 })
+
+test('canonicalFilter matches the same filter regardless of value order and type', async () => {
+	const { canonicalFilter } = await import('../../src/composables/useBoardFilters.js')
+	assert.equal(canonicalFilter({ labels: [2, 1], due: 'overdue' }), canonicalFilter({ due: 'overdue', labels: ['1', '2'] }))
+	assert.notEqual(canonicalFilter({ labels: [1] }), canonicalFilter({ labels: [1, 2] }))
+	assert.equal(canonicalFilter(undefined), canonicalFilter({}))
+})

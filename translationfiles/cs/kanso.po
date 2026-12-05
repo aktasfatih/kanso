@@ -417,7 +417,7 @@ msgstr[0] "Nalezen %n datový řádek"
 msgstr[1] "Nalezeny %n datové řádky"
 msgstr[2] "Nalezeno %n datových řádků"
 
-#: src/components/CardDetail.vue:5150
+#: src/components/CardDetail.vue:5159
 msgid "%n day ago"
 msgid_plural "%n days ago"
 msgstr[0] "Před %n dnem"
@@ -438,14 +438,14 @@ msgstr[0] "%n soubor"
 msgstr[1] "%n soubory"
 msgstr[2] "%n souborů"
 
-#: src/components/CardDetail.vue:5148
+#: src/components/CardDetail.vue:5157
 msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] "Před %n hodinou"
 msgstr[1] "Před %n hodinami"
 msgstr[2] "Před %n hodinami"
 
-#: src/views/BoardView.vue:2753
+#: src/views/BoardView.vue:2740
 msgid "%n ID copied."
 msgid_plural "%n IDs copied."
 msgstr[0] "Zkopírováno %n ID."
@@ -473,7 +473,7 @@ msgstr[0] "%n štítek se nevytvořil a na importovaných kartách chybí. Nové
 msgstr[1] "%n štítky se nevytvořily a na importovaných kartách chybí. Nové štítky smí přidávat jen správci nástěnky. Požádejte správce o přidání štítků a pak je přiřaďte kartám."
 msgstr[2] "%n štítků se nevytvořilo a na importovaných kartách chybí. Nové štítky smí přidávat jen správci nástěnky. Požádejte správce o přidání štítků a pak je přiřaďte kartám."
 
-#: src/components/CardDetail.vue:5146
+#: src/components/CardDetail.vue:5155
 msgid "%n minute ago"
 msgid_plural "%n minutes ago"
 msgstr[0] "Před %n minutou"
@@ -487,7 +487,7 @@ msgstr[0] "%n čeká na kontrolu"
 msgstr[1] "%n čekají na kontrolu"
 msgstr[2] "%n čeká na kontrolu"
 
-#: src/components/CardDetail.vue:3986
+#: src/components/CardDetail.vue:3995
 msgid "%n other reviewer"
 msgid_plural "%n other reviewers"
 msgstr[0] "%n další kontrolující"
@@ -508,14 +508,14 @@ msgstr[0] "%n b."
 msgstr[1] "%n b."
 msgstr[2] "%n b."
 
-#: src/components/CardDetail.vue:1259
+#: src/components/CardDetail.vue:1264
 msgid "%n project"
 msgid_plural "%n projects"
 msgstr[0] "%n projekt"
 msgstr[1] "%n projekty"
 msgstr[2] "%n projektů"
 
-#: src/components/CardDetail.vue:2379
+#: src/components/CardDetail.vue:2385
 msgid "%n reply"
 msgid_plural "%n replies"
 msgstr[0] "%n odpověď"
@@ -870,6 +870,10 @@ msgstr "Archivovat karty, které jsou hotové déle než {n} dní"
 msgid "Archive now"
 msgstr "Archivovat nyní"
 
+#: src/views/ProjectView.vue
+msgid "Archive project"
+msgstr ""
+
 #: src/components/BulkActionBar.vue
 msgid "Archive selected"
 msgstr "Archivovat vybrané"
@@ -879,6 +883,7 @@ msgstr "Archivovat vybrané"
 #: src/views/ArchivedView.vue
 #: src/views/BoardList.vue
 #: src/views/ProjectView.vue
+#: src/views/ProjectsView.vue
 msgid "Archived"
 msgstr "Archivováno"
 
@@ -1087,7 +1092,7 @@ msgstr "Blokováno"
 msgid "Blocked by"
 msgstr "Blokující karty"
 
-#: src/views/ProjectView.vue:305
+#: src/views/ProjectView.vue:318
 msgid "Blocked by {count} open card"
 msgid_plural "Blocked by {count} open cards"
 msgstr[0] "Blokuje {count} otevřená karta"
@@ -1777,7 +1782,6 @@ msgstr "Paleta příkazů"
 msgid "comment"
 msgstr "komentář"
 
-#: src/components/BoardSettingsModal.vue
 #: src/components/SearchBox.vue
 msgid "Comment"
 msgstr "Komentář"
@@ -2158,7 +2162,7 @@ msgid "Date range (UTC)"
 msgstr "Rozsah dat (UTC)"
 
 #: src/components/BoardSettingsModal.vue:2386
-#: src/components/CardDetail.vue:5341
+#: src/components/CardDetail.vue:5350
 msgid "day"
 msgid_plural "days"
 msgstr[0] "den"
@@ -2190,6 +2194,7 @@ msgstr "Výchozí (bez filtru)"
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
 #: src/components/ManageTemplatesModal.vue
+#: src/components/NavBoardItem.vue
 msgid "Delete"
 msgstr "Smazat"
 
@@ -2279,6 +2284,10 @@ msgstr "Smazat typ kontroly {title}"
 #: src/components/BoardSettingsModal.vue
 msgid "Delete rule"
 msgstr "Smazat pravidlo"
+
+#: src/components/NavBoardItem.vue
+msgid "Delete saved filter \"{name}\"?"
+msgstr ""
 
 #: src/components/BulkActionBar.vue
 msgid "Delete selected"
@@ -2945,6 +2954,7 @@ msgstr "Nepodařilo se smazat typ kontroly."
 msgid "Failed to delete rule."
 msgstr "Nepodařilo se smazat pravidlo."
 
+#: src/App.vue
 #: src/views/BoardView.vue
 msgid "Failed to delete the filter."
 msgstr "Nepodařilo se smazat filtr."
@@ -3784,7 +3794,7 @@ msgstr "Popište účel nástěnky, její rozsah nebo pravidla. Text si může p
 msgid "Jump to the discussion"
 msgstr "Přejít k diskusi"
 
-#: src/components/CardDetail.vue:7223
+#: src/components/CardDetail.vue:7246
 msgid "Jump to the discussion (%n comment)"
 msgid_plural "Jump to the discussion (%n comments)"
 msgstr[0] "Přejít k diskusi (%n komentář)"
@@ -3946,6 +3956,10 @@ msgstr "Poslední spuštění: {when}"
 #: templates/admin-backup.php
 msgid "Last run: %1$s"
 msgstr "Poslední spuštění: %1$s"
+
+#: src/views/BoardView.vue
+msgid "Last updated"
+msgstr ""
 
 #: src/services/projectStatus.js
 msgid "Late"
@@ -4193,7 +4207,7 @@ msgid "Mon"
 msgstr "Po"
 
 #: src/components/BoardSettingsModal.vue:2388
-#: src/components/CardDetail.vue:5343
+#: src/components/CardDetail.vue:5352
 msgid "month"
 msgid_plural "months"
 msgstr[0] "měsíc"
@@ -4425,6 +4439,10 @@ msgstr "Žádné archivované karty"
 #: src/views/ArchivedView.vue
 msgid "No archived cards match “{query}”."
 msgstr "Výrazu „{query}“ neodpovídá žádná archivovaná karta."
+
+#: src/views/ProjectsView.vue
+msgid "No archived projects"
+msgstr ""
 
 #: src/components/BoardAttachmentsModal.vue
 msgid "No attachments yet"
@@ -4853,7 +4871,6 @@ msgstr "Pouze při selhání zálohování"
 msgid "open"
 msgstr "otevřít"
 
-#: src/components/CardDetail.vue
 #: src/components/CardPreview.vue
 #: src/utils/cardCreatedToast.js
 msgid "Open"
@@ -5056,8 +5073,8 @@ msgstr "Vybrat barvu nového typu kontroly"
 msgid "Pick on board"
 msgstr "Vybrat na nástěnce"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Pin board"
 msgstr "Připnout nástěnku"
 
@@ -5345,6 +5362,7 @@ msgid "Remove label"
 msgstr "Odebrat štítek"
 
 #: src/components/BulkActionBar.vue
+#: src/components/CardDetail.vue
 msgid "Remove label {label}"
 msgstr "Odebrat štítek {label}"
 
@@ -5536,6 +5554,10 @@ msgstr "Obnovit nástěnku"
 #: src/components/BoardSettingsModal.vue
 msgid "Restore panel size"
 msgstr "Obnovit velikost panelu"
+
+#: src/views/ProjectView.vue
+msgid "Restore project"
+msgstr ""
 
 #: src/views/ArchivedView.vue
 #: src/views/TrashView.vue
@@ -5888,6 +5910,14 @@ msgstr "Zobrazit"
 msgid "Show / hide this shortcuts overlay"
 msgstr "Zobrazit nebo skrýt přehled zkratek"
 
+#: src/views/ProjectsView.vue
+msgid "Show active projects"
+msgstr ""
+
+#: src/views/ProjectsView.vue
+msgid "Show archived projects"
+msgstr ""
+
 #: src/components/CardDetail.vue
 msgid "Show changes"
 msgstr "Zobrazit změny"
@@ -5916,7 +5946,7 @@ msgstr "Zobrazit diskusi pod kartou"
 msgid "Show the discussion panel"
 msgstr "Zobrazit panel diskuse"
 
-#: src/components/CardDetail.vue:7229
+#: src/components/CardDetail.vue:7252
 msgid "Show the discussion panel (%n comment)"
 msgid_plural "Show the discussion panel (%n comments)"
 msgstr[0] "Zobrazit panel diskuse (%n komentář)"
@@ -6099,6 +6129,10 @@ msgstr "Stav"
 #: src/components/CardDetail.vue
 msgid "Step due date"
 msgstr "Termín kroku"
+
+#: src/components/CardDetail.vue
+msgid "Still open"
+msgstr ""
 
 #: src/components/BoardSettingsModal.vue
 msgid "Stop the timer"
@@ -6583,8 +6617,8 @@ msgstr "odpojil(a) soubor"
 msgid "Unmark as template"
 msgstr "Přestat používat kartu jako šablonu"
 
-#: src/App.vue
 #: src/components/BoardTileMenu.vue
+#: src/components/NavBoardItem.vue
 msgid "Unpin board"
 msgstr "Odepnout nástěnku"
 
@@ -6669,6 +6703,10 @@ msgstr "Tlačítkem Přidat kartu nahoře můžete přidat karty z libovolné n�
 #: src/components/ProjectShareDialog.vue
 msgid "User"
 msgstr "Uživatel"
+
+#: src/components/BoardSettingsModal.vue
+msgid "Value name"
+msgstr ""
 
 #: src/components/BoardSettingsModal.vue
 msgid "Value of {label}"
@@ -6757,7 +6795,7 @@ msgid "Wed"
 msgstr "St"
 
 #: src/components/BoardSettingsModal.vue:2387
-#: src/components/CardDetail.vue:5342
+#: src/components/CardDetail.vue:5351
 msgid "week"
 msgid_plural "weeks"
 msgstr[0] "týden"
@@ -6867,7 +6905,7 @@ msgid "wrote"
 msgstr "napsal(a)"
 
 #: src/components/BoardSettingsModal.vue:2389
-#: src/components/CardDetail.vue:5344
+#: src/components/CardDetail.vue:5353
 msgid "year"
 msgid_plural "years"
 msgstr[0] "rok"

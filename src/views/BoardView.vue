@@ -106,6 +106,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 				<NcActionRadio :model-value="sortMode" value="title" name="kanso-sort" @update:model-value="setSortMode">
 					{{ t('kanso', 'Title') }}
 				</NcActionRadio>
+				<NcActionRadio :model-value="sortMode" value="updated" name="kanso-sort" @update:model-value="setSortMode">
+					{{ t('kanso', 'Last updated') }}
+				</NcActionRadio>
 				<NcActionRadio
 					v-if="visibleEstimateScale !== 'none'"
 					:model-value="sortMode"
@@ -726,14 +729,12 @@ import {
 	applyFilter,
 	makePredicate,
 	filterToQuery,
+	FILTER_QUERY_KEYS,
 	queryToFilter,
 	filterIsEmpty,
+	canonicalFilter,
 } from '../composables/useBoardFilters.js'
-import {
-	fetchSavedFilters as apiFetchSavedFilters,
-	saveSavedFilter as apiSaveSavedFilter,
-	deleteSavedFilter as apiDeleteSavedFilter,
-} from '../services/api.js'
+import { useSavedFilters } from '../composables/useSavedFilters.js'
 import BoardSettingsModal from '../components/BoardSettingsModal.vue'
 import ManageTemplatesModal from '../components/ManageTemplatesModal.vue'
 import BoardAttachmentsModal from '../components/BoardAttachmentsModal.vue'
@@ -824,12 +825,12 @@ const viewModeLabel = computed(() => ({
 // rewrites sort keys; 'manual' is the persisted fractional order. Persisted per
 // board per user. While a non-manual sort is active, card drag-reorder is
 // suppressed (see the card onDrop guard) so manual order is preserved.
-const SORT_MODES = ['manual', 'priority', 'due', 'title', 'estimate']
+const SORT_MODES = ['manual', 'priority', 'due', 'title', 'updated', 'estimate']
 // Each non-manual mode has a "natural" default direction (the intuitive first
 // orientation): priority urgent-first, due soonest-first, title A→Z, estimate
 // biggest-first. Selecting a mode resets to its natural direction; the user can
 // then flip it. 'manual' has no direction (it IS the persisted fractional order).
-const NATURAL_SORT_DIR = { priority: 'desc', due: 'asc', title: 'asc', estimate: 'desc' }
+const NATURAL_SORT_DIR = { priority: 'desc', due: 'asc', title: 'asc', updated: 'desc', estimate: 'desc' }
 const storedSortMode = ref('manual')
 // A saved estimate sort falls back to manual while the board hides estimates.
 const sortMode = computed(() => (storedSortMode.value === 'estimate' && visibleEstimateScale.value === 'none'
@@ -865,6 +866,7 @@ const sortModeLabel = computed(() => ({
 	priority: t('kanso', 'Priority'),
 	due: t('kanso', 'Due date'),
 	title: t('kanso', 'Title'),
+	updated: t('kanso', 'Last updated'),
 	estimate: t('kanso', 'Estimate'),
 }[sortMode.value] ?? t('kanso', 'Manual')))
 // Menu-name suffix: an arrow so the active direction is visible on the toolbar
@@ -990,6 +992,9 @@ function sortCards(cards) {
 	} else if (sortMode.value === 'title') {
 		valueOf = (c) => String(c.title ?? '')
 		compare = (a, b) => a.localeCompare(b)
+	} else if (sortMode.value === 'updated') {
+		valueOf = (c) => Number(c.lastModified ?? 0)
+		compare = (a, b) => a - b
 	} else if (sortMode.value === 'estimate') {
 		// Rank by the token's value on the board's scale. Unestimated / off-scale
 		// tokens are "missing" → sorted last in both directions.
@@ -1545,36 +1550,21 @@ const filterPredicate = computed(() => makePredicate(filterState, Date.now()))
 const filterActive = computed(() => !filterIsEmpty(serializeFilter(filterState)))
 
 // ── Saved views (#3407) ───────────────────────────────────────────────────────
-// Per-user, per-board named filter snapshots persisted in NC user config.
-const savedFilters = ref([])
+// Per-user, per-board named filter snapshots; the sidebar lists them from the same cache.
+const savedFiltersQuery = useSavedFilters()
+const savedFilters = computed(() => savedFiltersQuery.forBoard(boardId.value))
 const filterError = ref('')
 
-// Load this board's saved views once the board id is known / changes.
-watch(boardId, async (id) => {
-	savedFilters.value = []
-	if (!id) return
-	try {
-		const res = await apiFetchSavedFilters(id)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
-	} catch { /* non-fatal: saved views just stay empty */ }
-}, { immediate: true })
-
-// The name of the saved view the current filter equals (for the highlight), or
-// '' when the live filter matches no saved view.
 const activeSavedName = computed(() => {
 	const current = JSON.stringify(serializeFilter(filterState))
-	const match = savedFilters.value.find(
-		(v) => JSON.stringify(v.filter ?? {}) === current,
-	)
+	const match = savedFilters.value.find((v) => canonicalFilter(v.filter) === current)
 	return match?.name ?? ''
 })
 
 async function handleSaveFilter(name) {
 	filterError.value = ''
-	const filter = serializeFilter(filterState)
 	try {
-		const res = await apiSaveSavedFilter(props.id, name, filter)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
+		await savedFiltersQuery.save.mutateAsync({ boardId: props.id, name, filter: serializeFilter(filterState) })
 	} catch (err) {
 		filterError.value = err?.response?.data?.error || t('kanso', 'Failed to save the filter.')
 	}
@@ -1582,14 +1572,12 @@ async function handleSaveFilter(name) {
 
 function handleApplySavedFilter(view) {
 	applyFilter(filterState, view?.filter ?? {})
-	// The filterState watcher below reflects it into the URL.
 }
 
 async function handleDeleteSavedFilter(name) {
 	filterError.value = ''
 	try {
-		const res = await apiDeleteSavedFilter(props.id, name)
-		savedFilters.value = Array.isArray(res?.filters) ? res.filters : []
+		await savedFiltersQuery.remove.mutateAsync({ boardId: props.id, name })
 	} catch (err) {
 		filterError.value = err?.response?.data?.error || t('kanso', 'Failed to delete the filter.')
 	}
@@ -1602,7 +1590,6 @@ async function handleDeleteSavedFilter(name) {
 // edit propagates exactly one hop and then settles. Only the filter keys (one
 // per filter dimension, matching filterToQuery / FILTER_QUERY_KEYS) are owned
 // here; other query params are preserved untouched.
-const FILTER_QUERY_KEYS = ['fl', 'fa', 'fp', 'ft', 'fe', 'fo', 'fr', 'fd', 'fs', 'fw', 'fb', 'fk', 'fsd', 'fsc', 'fcm', 'far']
 
 // Apply the URL's filter params onto the state (shared link / back-forward).
 function applyUrlToFilter() {
