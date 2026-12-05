@@ -266,6 +266,13 @@ export function applyFilter(state, obj) {
 	if (ARCHIVED_OPTIONS.some((o) => o.value === obj.archived)) state.archived = obj.archived
 }
 
+/** Order- and type-insensitive identity of a serialised filter, for "is this the active saved filter" checks. */
+export function canonicalFilter(obj) {
+	const state = createFilterState()
+	applyFilter(state, obj)
+	return JSON.stringify(serializeFilter(state))
+}
+
 /**
  * Encode a serialised filter object into flat URL query params (readable, not a
  * DSL): labels=1,2 · assignees=alice,bob · priorities=3,4 · due=overdue ·
@@ -295,6 +302,9 @@ export function filterToQuery(ser) {
 	if (ser.archived) q.far = ser.archived
 	return q
 }
+
+/** Every route query key filterToQuery() can emit. */
+export const FILTER_QUERY_KEYS = ['fl', 'fa', 'fp', 'ft', 'fe', 'fo', 'fr', 'fd', 'fs', 'fw', 'fb', 'fk', 'fsd', 'fsc', 'fcm', 'far']
 
 /**
  * Decode URL query params back into a serialised filter object (inverse of

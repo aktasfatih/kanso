@@ -45,6 +45,10 @@ updates:
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "chore(deps)"
+    # semantic-release 26 needs Node >=26.13 and beta core packages; the release job runs Node 22.
+    ignore:
+      - dependency-name: semantic-release
+        versions: [">=26"]
     groups:
       npm-production:
         dependency-type: production
