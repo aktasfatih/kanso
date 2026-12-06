@@ -11,6 +11,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This file is generated from Conventional Commits by semantic-release — do not edit by hand.
 
+# [0.50.0](https://github.com/aktasfatih/kanso/compare/v0.49.0...v0.50.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* cards can be dragged to another column while a custom sort is active ([33516fe](https://github.com/aktasfatih/kanso/commit/33516fe2902b3aa38d7c561f770dcf74bfc0c02a)), closes [#252](https://github.com/aktasfatih/kanso/issues/252)
+* **deps:** bump the npm-production group with 2 updates ([5240a24](https://github.com/aktasfatih/kanso/commit/5240a249470dcaa37bf4f8d46975ada1bc86b369))
+* distinguish localization labels by context ([490ed47](https://github.com/aktasfatih/kanso/commit/490ed472f16e2c981ee858817fabce94c456e8e8))
+* **l10n:** use a case-neutral Czech label before reviewer names ([3047d76](https://github.com/aktasfatih/kanso/commit/3047d7632857f3eb0c435440800a8287f7e7feb4))
+* translate the comment permission label ([15e1b22](https://github.com/aktasfatih/kanso/commit/15e1b22c8e72c1c4b2e4f85ab5a57d4a0d34d633))
+
+
+### Features
+
+* add a complete Czech translation ([57d70ff](https://github.com/aktasfatih/kanso/commit/57d70ff7d1a6879c984e84f58e3111bb011f5aaf))
+
 # [0.49.0](https://github.com/aktasfatih/kanso/compare/v0.48.0...v0.49.0) (2026-12-04)
 
 
