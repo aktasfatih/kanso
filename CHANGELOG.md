@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This file is generated from Conventional Commits by semantic-release — do not edit by hand.
 
+## [0.50.1](https://github.com/aktasfatih/kanso/compare/v0.50.0...v0.50.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-production group with 11 updates ([10bf63e](https://github.com/aktasfatih/kanso/commit/10bf63e0b24626c4e8d0495f8fb1333732c0e01a))
+* **deps:** bump the npm-production group with 6 updates ([52c2c7c](https://github.com/aktasfatih/kanso/commit/52c2c7ce7c9679b987416326f563eb9af48c8ee8))
+
 # [0.50.0](https://github.com/aktasfatih/kanso/compare/v0.49.0...v0.50.0) (2026-12-06)
 
 
