@@ -244,11 +244,11 @@ msgstr "{n}h"
 
 #: src/views/TrashView.vue
 msgid "{ok} cards restored"
-msgstr ""
+msgstr "{ok} cartes restaurées"
 
 #: src/views/TrashView.vue
 msgid "{ok} cards restored before the action failed"
-msgstr ""
+msgstr "{ok} cartes restaurées avant l'échec de l'action"
 
 #: src/views/ArchivedView.vue
 #: src/views/BoardView.vue
@@ -262,7 +262,7 @@ msgstr "{ok} cartes mises à jour avant l'échec de l'action"
 
 #: src/views/TrashView.vue
 msgid "{ok} restored, {skipped} skipped"
-msgstr ""
+msgstr "{ok} restaurées, {skipped} ignorées"
 
 #: src/views/ArchivedView.vue
 #: src/views/BoardView.vue
@@ -406,8 +406,8 @@ msgstr[1] "il y a %n jours"
 #: src/components/DeletedBoards.vue:32
 msgid "%n day left"
 msgid_plural "%n days left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n jour restant"
+msgstr[1] "%n jours restants"
 
 #: src/components/BoardAttachmentsModal.vue:14
 msgid "%n file"
@@ -714,7 +714,7 @@ msgstr "Anciennes (>{days} j)"
 
 #: src/views/BoardStats.vue
 msgid "AI actor"
-msgstr ""
+msgstr "Agent IA"
 
 #: src/views/BoardList.vue
 #: src/views/BoardView.vue
@@ -749,11 +749,11 @@ msgstr "Tous les statuts"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Allow AI actors"
-msgstr ""
+msgstr "Autoriser les agents IA"
 
 #: src/components/BoardSettingsModal.vue
 msgid "An opened merge request on a kanso-<id> branch or naming a card reference in its title moves matching cards to Review; merging moves them to Done. Linked issues move to Done when closed and In progress when reopened."
-msgstr ""
+msgstr "L'ouverture d'une merge request sur une branche kanso-<id>, ou dont le titre mentionne la référence d'une carte, déplace les cartes correspondantes vers Revue ; sa fusion les déplace vers Terminé. Les tickets liés passent à Terminé lorsqu'ils sont fermés et à En cours lorsqu'ils sont rouverts."
 
 #: src/views/BoardStats.vue
 #: src/views/ProjectStats.vue
@@ -1135,11 +1135,11 @@ msgstr "L'ordre du tableau doit être actualisé."
 
 #: src/components/DeletedBoards.vue
 msgid "Board restored. Find it under Active."
-msgstr ""
+msgstr "Tableau restauré. Retrouvez-le dans Actifs."
 
 #: src/components/DeletedBoards.vue
 msgid "Board restored. Find it under Archived."
-msgstr ""
+msgstr "Tableau restauré. Retrouvez-le dans Archivés."
 
 #: src/components/BoardSettingsModal.vue
 #: src/views/BoardView.vue
@@ -1414,7 +1414,7 @@ msgstr "Changer et effacer"
 
 #: src/components/CardDetail.vue
 msgid "Change assignee"
-msgstr ""
+msgstr "Changer l'assigné"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Change color"
@@ -1572,15 +1572,15 @@ msgstr "Choisissez les sections affichées dans la barre latérale gauche."
 
 #: src/components/ProjectLeadPicker.vue
 msgid "Choosing a lead does not share the project."
-msgstr ""
+msgstr "Choisir un responsable ne partage pas le projet."
 
 #: src/components/CardDetail.vue
 msgid "Choosing another person replaces the current assignee."
-msgstr ""
+msgstr "Choisir une autre personne remplace l'assigné actuel."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Choosing another person replaces the current assignee. Existing cards with multiple assignees keep everyone; remove extra people before choosing someone new."
-msgstr ""
+msgstr "Choisir une autre personne remplace l'assigné actuel. Les cartes existantes ayant plusieurs assignés les conservent tous ; retirez les personnes en trop avant de choisir quelqu'un d'autre."
 
 #: src/components/CardDetail.vue
 msgid "Choosing from Files stores a copy on the card — editing, renaming or deleting the original in Files does not change it."
@@ -1745,7 +1745,7 @@ msgstr "Commentaire"
 
 #: src/components/CardDetail.vue
 msgid "Comment order"
-msgstr ""
+msgstr "Ordre des commentaires"
 
 #: src/components/CardDetail.vue
 msgid "commented"
@@ -1903,11 +1903,11 @@ msgstr "Impossible d'importer ce fichier Trello."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Could not load calendar preferences"
-msgstr ""
+msgstr "Impossible de charger les préférences de calendrier"
 
 #: src/components/DeletedBoards.vue
 msgid "Could not load deleted boards."
-msgstr ""
+msgstr "Impossible de charger les tableaux supprimés."
 
 #: src/components/BoardAttachmentsModal.vue
 msgid "Could not load more files. Try again."
@@ -1935,7 +1935,7 @@ msgstr "Impossible de supprimer la boîte aux lettres."
 
 #: src/components/DeletedBoards.vue
 msgid "Could not restore the board. Try again."
-msgstr ""
+msgstr "Impossible de restaurer le tableau. Réessayez."
 
 #: src/admin-backup.js
 msgid "Could not save backup settings"
@@ -1943,7 +1943,7 @@ msgstr "Impossible d'enregistrer les paramètres de sauvegarde"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Could not save calendar preferences"
-msgstr ""
+msgstr "Impossible d'enregistrer les préférences de calendrier"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Could not save the email intake settings."
@@ -2116,7 +2116,7 @@ msgstr "Date"
 
 #: src/views/BoardStats.vue
 msgid "Date range (UTC)"
-msgstr ""
+msgstr "Période (UTC)"
 
 #: src/components/BoardSettingsModal.vue:2386
 #: src/components/CardDetail.vue:5360
@@ -2164,7 +2164,7 @@ msgstr "Supprimer « {name} » ?"
 
 #: src/views/BoardList.vue
 msgid "Delete \"{title}\" and remove it for everyone?"
-msgstr ""
+msgstr "Supprimer « {title} » pour tout le monde ?"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Delete \"{title}\"?"
@@ -2259,7 +2259,7 @@ msgstr "Supprimez ces cartes d'exemple quand vous voulez"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Delete this board?"
-msgstr ""
+msgstr "Supprimer ce tableau ?"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Delete this rule?"
@@ -2280,7 +2280,7 @@ msgstr "Supprimée {when}"
 #: src/components/DeletedBoards.vue
 #: src/views/BoardList.vue
 msgid "Deleted boards"
-msgstr ""
+msgstr "Tableaux supprimés"
 
 #: src/views/BoardView.vue
 msgid "Deleted cards"
@@ -2414,7 +2414,7 @@ msgstr "Terminée depuis ≥ N jours"
 #: src/components/CardDetail.vue
 #: src/components/CardTile.vue
 msgid "Done or archived sub-cards"
-msgstr ""
+msgstr "Sous-cartes terminées ou archivées"
 
 #: src/components/CardDetail.vue
 msgid "Done-gated columns block Done until every review is approved."
@@ -2591,7 +2591,7 @@ msgstr "Éditeur"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Editors can also comment."
-msgstr ""
+msgstr "Les éditeurs peuvent aussi commenter."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Email intake"
@@ -3029,7 +3029,7 @@ msgstr "Échec du chargement de la configuration du webhook GitHub."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Failed to load the GitLab webhook config."
-msgstr ""
+msgstr "Échec du chargement de la configuration du webhook GitLab."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Failed to load the public link config."
@@ -3037,7 +3037,7 @@ msgstr "Échec du chargement de la configuration du lien public."
 
 #: src/views/BoardStats.vue
 msgid "Failed to load time analytics."
-msgstr ""
+msgstr "Échec du chargement des statistiques de temps."
 
 #: src/views/TrashView.vue
 msgid "Failed to load trash."
@@ -3337,7 +3337,7 @@ msgstr "Échec de la mise à jour du modèle."
 
 #: src/components/CardDetail.vue
 msgid "Failed to update timer."
-msgstr ""
+msgstr "Échec de la mise à jour du chronomètre."
 
 #: src/components/CardDetail.vue
 msgid "Failed to update type."
@@ -3528,7 +3528,7 @@ msgstr "Nom de l'étiquette GitHub"
 
 #: src/components/BoardSettingsModal.vue
 msgid "GitLab"
-msgstr ""
+msgstr "GitLab"
 
 #: src/components/CardDetail.vue
 #: src/views/BoardView.vue
@@ -3596,7 +3596,7 @@ msgstr "Masquer le panneau de discussion"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Hide this board without deleting it. Unarchive it at any time; there is no deletion deadline."
-msgstr ""
+msgstr "Masquez ce tableau sans le supprimer. Vous pouvez le désarchiver à tout moment ; il n'y a aucune échéance de suppression."
 
 #: src/composables/usePriority.js
 msgid "High"
@@ -3667,7 +3667,7 @@ msgstr "Dans un dossier Fichiers, une sauvegarde élaguée part dans la corbeill
 
 #: src/components/BoardSettingsModal.vue
 msgid "In GitLab Settings → Webhooks, paste this URL and secret token, and enable Issue events and Merge request events. Keep SSL verification enabled."
-msgstr ""
+msgstr "Dans GitLab, sous Settings → Webhooks, collez cette URL et ce jeton secret, puis activez « Issue events » et « Merge request events ». Laissez la vérification SSL activée."
 
 #: src/components/BoardListView.vue
 #: src/components/BoardSettingsModal.vue
@@ -3885,11 +3885,11 @@ msgstr "Les étiquettes doivent être uniques."
 
 #: src/views/BoardStats.vue
 msgid "Last 30 days"
-msgstr ""
+msgstr "30 derniers jours"
 
 #: src/views/BoardStats.vue
 msgid "Last 7 days"
-msgstr ""
+msgstr "7 derniers jours"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Last checked: {when}"
@@ -3922,7 +3922,7 @@ msgstr "Plus tard"
 #: src/views/ProjectView.vue
 #: src/views/ProjectsView.vue
 msgid "Lead"
-msgstr ""
+msgstr "Responsable"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Leave"
@@ -3943,7 +3943,7 @@ msgstr "Quitter ce tableau ?"
 #: src/views/ProjectView.vue
 #: src/views/ProjectsView.vue
 msgid "Lifecycle"
-msgstr ""
+msgstr "Cycle de vie"
 
 #: src/services/estimateScales.js
 msgid "Linear (1–5)"
@@ -4023,7 +4023,7 @@ msgstr "Charger plus de fichiers"
 
 #: src/components/DeletedBoards.vue
 msgid "Loading deleted boards…"
-msgstr ""
+msgstr "Chargement des tableaux supprimés…"
 
 #: src/views/InboxView.vue
 msgid "Loading inbox…"
@@ -4060,7 +4060,7 @@ msgstr "Chargement des tâches…"
 
 #: src/views/BoardStats.vue
 msgid "Loading time entries…"
-msgstr ""
+msgstr "Chargement des entrées de temps…"
 
 #: src/views/BoardList.vue
 msgid "Loading your Deck boards…"
@@ -4125,7 +4125,7 @@ msgstr "Marquer terminée"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Mark parent as done when sub-issues are done"
-msgstr ""
+msgstr "Marquer la carte parente comme terminée lorsque ses sous-cartes sont terminées"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Maximize"
@@ -4237,7 +4237,7 @@ msgstr "a déplacé cette carte de {from} vers {to}"
 
 #: src/components/CardDetail.vue
 msgid "Moves this card and all connected cards to the selected column. Everyone involved must be able to access the destination cards."
-msgstr ""
+msgstr "Déplace cette carte et toutes les cartes qui lui sont liées vers la colonne sélectionnée. Toutes les personnes concernées doivent pouvoir accéder aux cartes de destination."
 
 #: src/components/CardDetail.vue
 msgid "Moving…"
@@ -4347,7 +4347,7 @@ msgstr "Nouvelle vue"
 
 #: src/components/CardDetail.vue
 msgid "Newest first"
-msgstr ""
+msgstr "Plus récents en premier"
 
 #: templates/admin-backup.php
 msgid "Newest first."
@@ -4503,7 +4503,7 @@ msgstr "Aucun tableau Deck à importer."
 
 #: src/components/DeletedBoards.vue
 msgid "No deleted boards to restore."
-msgstr ""
+msgstr "Aucun tableau supprimé à restaurer."
 
 #: src/views/TrashView.vue
 msgid "No deleted cards match “{query}”."
@@ -4550,7 +4550,7 @@ msgstr "Aucune étiquette pour l'instant. Créez-en une ci-dessous."
 #: src/components/ProjectLeadPicker.vue
 #: src/views/ProjectView.vue
 msgid "No lead"
-msgstr ""
+msgstr "Aucun responsable"
 
 #: src/components/BoardSettingsModal.vue
 msgid "No limit"
@@ -4586,7 +4586,7 @@ msgstr "Sans priorité"
 
 #: src/components/CardDetail.vue
 msgid "No projects match."
-msgstr ""
+msgstr "Aucun projet ne correspond."
 
 #: src/views/ProjectsView.vue
 msgid "No projects yet"
@@ -4652,7 +4652,7 @@ msgstr "Aucun fil de discussion pour l'instant. Toutes les personnes qui observe
 
 #: src/views/BoardStats.vue
 msgid "No time recorded in this date range."
-msgstr ""
+msgstr "Aucun temps enregistré sur cette période."
 
 #: src/composables/useSwimlanes.js
 msgid "No type"
@@ -4660,7 +4660,7 @@ msgstr "Sans type"
 
 #: src/components/ProjectLeadPicker.vue
 msgid "No users found."
-msgstr ""
+msgstr "Aucun utilisateur trouvé."
 
 #: src/components/ProjectShareDialog.vue
 msgid "No users or groups found."
@@ -4762,7 +4762,7 @@ msgstr "Décalage après (jours)"
 
 #: src/components/CardDetail.vue
 msgid "Oldest first"
-msgstr ""
+msgstr "Plus anciens en premier"
 
 #: src/components/BoardSettingsModal.vue
 msgid "On days"
@@ -4778,11 +4778,11 @@ msgstr "Une fois par jour, Kanso enregistre une copie de chaque tableau sous for
 
 #: src/components/BoardSettingsModal.vue
 msgid "One assignee per card"
-msgstr ""
+msgstr "Un seul assigné par carte"
 
 #: src/components/CardDetail.vue
 msgid "Only a board manager can delete a thread with replies from other people."
-msgstr ""
+msgstr "Seul un gestionnaire du tableau peut supprimer un fil de discussion contenant des réponses d'autres personnes."
 
 #: templates/admin-backup.php
 msgid "Only administrators can download them, and they can never be shared by a link."
@@ -4790,7 +4790,7 @@ msgstr "Seuls les administrateurs peuvent les télécharger, et elles ne peuvent
 
 #: src/components/BoardSettingsModal.vue
 msgid "Only affects your calendar for this board. Public calendar feeds stay the same."
-msgstr ""
+msgstr "N'affecte que votre calendrier pour ce tableau. Les flux de calendrier publics restent inchangés."
 
 #: src/composables/useBoardFilters.js
 msgid "Only archived"
@@ -4806,7 +4806,7 @@ msgstr "Seules les tâches chargées sont affichées."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Only sync cards assigned to me"
-msgstr ""
+msgstr "Synchroniser uniquement les cartes qui me sont assignées"
 
 #: src/views/MyCardsView.vue
 msgid "Only the first {count} assigned cards are loaded, so some of your tasks are missing from this list."
@@ -4937,11 +4937,11 @@ msgstr "Propriétaire"
 
 #: src/components/DeletedBoards.vue
 msgid "Owners and managers can restore deleted boards for 30 days. After that, the board and its contents are permanently removed. Archived boards have no deletion deadline."
-msgstr ""
+msgstr "Les propriétaires et les gestionnaires peuvent restaurer les tableaux supprimés pendant 30 jours. Passé ce délai, le tableau et son contenu sont définitivement supprimés. Les tableaux archivés n'ont aucune échéance de suppression."
 
 #: src/views/BoardList.vue
 msgid "Owners and managers can restore it from Deleted boards for 30 days. After that, the board and its contents are permanently removed. Archive instead to hide it without a deletion deadline."
-msgstr ""
+msgstr "Les propriétaires et les gestionnaires peuvent le restaurer depuis Tableaux supprimés pendant 30 jours. Passé ce délai, le tableau et son contenu sont définitivement supprimés. Archivez-le plutôt pour le masquer sans échéance de suppression."
 
 #: src/components/ProjectHealth.vue
 msgid "Pace"
@@ -5042,7 +5042,7 @@ msgstr "Épinglés"
 
 #: src/services/projectLifecycle.js
 msgid "Planned"
-msgstr ""
+msgstr "Planifié"
 
 #: src/services/estimateScales.js
 msgid "Planning poker (0, ½, 1, 2, 3, 5 … 100)"
@@ -5187,7 +5187,7 @@ msgstr "Terminées récemment"
 
 #: src/components/DeletedBoards.vue
 msgid "Recovery window expired."
-msgstr ""
+msgstr "Délai de restauration expiré."
 
 #: src/components/BoardSettingsModal.vue
 msgid "Recurring cards"
@@ -5300,7 +5300,7 @@ msgstr "Supprimer la pièce jointe"
 
 #: src/components/CardDetail.vue
 msgid "Remove extra assignees before choosing someone new. Existing assignees are kept."
-msgstr ""
+msgstr "Retirez les assignés en trop avant de choisir quelqu'un d'autre. Les assignés existants sont conservés."
 
 #: src/components/BoardTileMenu.vue
 msgid "Remove from folder"
@@ -5337,7 +5337,7 @@ msgstr "Supprimer la relation"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Remove this board for everyone. Owners and managers have 30 days to restore it before permanent removal."
-msgstr ""
+msgstr "Supprimez ce tableau pour tout le monde. Les propriétaires et les gestionnaires disposent de 30 jours pour le restaurer avant sa suppression définitive."
 
 #: src/components/CardDetail.vue
 msgid "Remove time entry"
@@ -5466,7 +5466,7 @@ msgstr "a demandé une revue sur"
 
 #: src/components/CardDetail.vue
 msgid "Requested by AI actor"
-msgstr ""
+msgstr "À la demande d'un agent IA"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Require verified senders (DMARC)"
@@ -5498,11 +5498,11 @@ msgstr "Restaurer"
 
 #: src/components/DeletedBoards.vue
 msgid "Restore before {date}"
-msgstr ""
+msgstr "Restaurer avant le {date}"
 
 #: src/components/DeletedBoards.vue
 msgid "Restore board"
-msgstr ""
+msgstr "Restaurer le tableau"
 
 #: src/components/BoardSettingsModal.vue
 msgid "Restore panel size"
@@ -5519,7 +5519,7 @@ msgstr "Restaurer la sélection"
 
 #: src/components/DeletedBoards.vue
 msgid "Restores to Archived."
-msgstr ""
+msgstr "Sera restauré dans Archivés."
 
 #: src/components/CommandPalette.vue
 msgid "Results"
@@ -5695,11 +5695,11 @@ msgstr "Rechercher des personnes…"
 
 #: src/components/CardDetail.vue
 msgid "Search projects"
-msgstr ""
+msgstr "Rechercher des projets"
 
 #: src/components/CardDetail.vue
 msgid "Search projects…"
-msgstr ""
+msgstr "Rechercher des projets…"
 
 #: src/components/SearchBox.vue
 msgid "Search results"
@@ -6046,7 +6046,7 @@ msgstr "Démarrer le chronomètre"
 
 #: src/components/CardDetail.vue
 msgid "Start timer"
-msgstr ""
+msgstr "Démarrer le chronomètre"
 
 #: src/views/BoardList.vue
 msgid "Start with a template"
@@ -6090,7 +6090,7 @@ msgstr "Arrêter le chronomètre"
 
 #: src/components/CardDetail.vue
 msgid "Stop timer"
-msgstr ""
+msgstr "Arrêter le chronomètre"
 
 #: src/components/CardDetail.vue
 msgid "Stop watching this card"
@@ -6115,7 +6115,7 @@ msgstr "Progression des sous-cartes"
 
 #: src/components/BoardListView.vue
 msgid "Sub-card progress {done} of {total} (done or archived)"
-msgstr ""
+msgstr "Progression des sous-cartes : {done} sur {total} (terminées ou archivées)"
 
 #: src/components/BoardFilterBar.vue
 #: src/components/CardDetail.vue
@@ -6231,7 +6231,7 @@ msgstr "L'application Deck n'est pas installée sur ce serveur, il n'y a donc ri
 
 #: src/components/CardDetail.vue
 msgid "The destination board must have matching labels, custom fields and review types used by the moved cards."
-msgstr ""
+msgstr "Le tableau de destination doit contenir des étiquettes, des champs personnalisés et des types de revue correspondant à ceux utilisés par les cartes déplacées."
 
 #: templates/admin-backup.php
 msgid "The file goes to that account's trashbin and keeps using space until that is emptied."
@@ -6279,7 +6279,7 @@ msgstr "Il n'existe aucun autre tableau vers lequel déplacer cette carte."
 
 #: src/components/DeletedBoards.vue
 msgid "This board can no longer be restored. Its recovery window or your access may have ended."
-msgstr ""
+msgstr "Ce tableau ne peut plus être restauré. Le délai de restauration est peut-être écoulé, ou vous n'y avez peut-être plus accès."
 
 #: src/views/BoardView.vue
 msgid "This board no longer exists or you no longer have access."
@@ -6331,7 +6331,7 @@ msgstr "Ce lien est invalide ou a été désactivé."
 
 #: src/views/BoardStats.vue
 msgid "This month"
-msgstr ""
+msgstr "Ce mois-ci"
 
 #: src/views/ProjectView.vue
 msgid "This project no longer exists, or you no longer have access to it."
@@ -6347,7 +6347,7 @@ msgstr "Ce lien de tableau public est invalide ou a été désactivé."
 
 #: src/components/BoardSettingsModal.vue
 msgid "This removes the board for everyone. Owners and managers can restore it from Deleted boards for 30 days. After that, the board and its contents are permanently removed. Archive instead to hide it without a deletion deadline."
-msgstr ""
+msgstr "Cette action supprime le tableau pour tout le monde. Les propriétaires et les gestionnaires peuvent le restaurer depuis Tableaux supprimés pendant 30 jours. Passé ce délai, le tableau et son contenu sont définitivement supprimés. Archivez-le plutôt pour le masquer sans échéance de suppression."
 
 #: src/components/BoardSettingsModal.vue
 msgid "This same card is brought back and reset each time"
@@ -6377,7 +6377,7 @@ msgstr "Jeu"
 
 #: src/views/BoardStats.vue
 msgid "Time spent by user"
-msgstr ""
+msgstr "Temps passé par utilisateur"
 
 #: src/components/BoardSettingsModal.vue
 #: src/components/CardDetail.vue
@@ -6464,7 +6464,7 @@ msgstr "Carte principale"
 
 #: src/views/BoardStats.vue
 msgid "Total time: {duration}"
-msgstr ""
+msgstr "Temps total : {duration}"
 
 #: src/views/TrashView.vue
 msgid "Trash"
@@ -6480,7 +6480,7 @@ msgstr "Trello (.json)"
 
 #: src/components/DeletedBoards.vue
 msgid "Try again"
-msgstr ""
+msgstr "Réessayer"
 
 #: src/views/MyCardsView.vue
 msgid "Try changing your filters or search."
@@ -6643,7 +6643,7 @@ msgstr "Urgente"
 
 #: src/components/CardDetail.vue
 msgid "Use a GitHub, GitLab or enabled Forgejo link."
-msgstr ""
+msgstr "Utilisez un lien GitHub, GitLab ou Forgejo (si activé)."
 
 #: src/views/ProjectView.vue
 msgid "Use the Add card button above to collect cards from any board."
@@ -6785,11 +6785,11 @@ msgstr "Quand une carte entre dans le rôle"
 
 #: src/components/BoardSettingsModal.vue
 msgid "When on, a parent card is completed automatically once all of its sub-issues are done or archived, its checklist is complete and its reviews are approved. Off by default. Reopening or restoring a sub-issue never reopens the parent."
-msgstr ""
+msgstr "Lorsque cette option est activée, une carte parente est automatiquement terminée dès que toutes ses sous-cartes sont terminées ou archivées, que sa liste de contrôle est complète et que ses revues sont approuvées. Désactivée par défaut. Rouvrir ou restaurer une sous-carte ne rouvre jamais la carte parente."
 
 #: src/components/BoardSettingsModal.vue
 msgid "When on, AI-assisted work can be attributed to a named AI actor (e.g. \"Claude Code\") on comments, reviews and assignees. Off by default."
-msgstr ""
+msgstr "Lorsque cette option est activée, le travail assisté par IA peut être attribué à un agent IA nommé (p. ex. « Claude Code ») dans les commentaires, les revues et les assignés. Désactivée par défaut."
 
 #: src/views/MyReviewsView.vue
 msgid "When someone requests your review on a card it will appear here."
@@ -6927,7 +6927,7 @@ msgstr "Vous devez avoir l'autorisation de gestion pour configurer le webhook Gi
 
 #: src/components/BoardSettingsModal.vue
 msgid "You need manage permission to configure the GitLab webhook."
-msgstr ""
+msgstr "Vous devez disposer de l'autorisation de gestion pour configurer le webhook GitLab."
 
 #: src/components/BoardSettingsModal.vue
 msgid "You need manage permission to configure the public link."
