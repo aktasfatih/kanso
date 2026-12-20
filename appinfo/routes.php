@@ -177,8 +177,8 @@ return [
 		['name' => 'card#unassignLabel', 'url' => '/api/cards/{id}/labels/{labelId}', 'verb' => 'DELETE'],
 		['name' => 'card#assignUser', 'url' => '/api/cards/{id}/assignees/{userId}', 'verb' => 'PUT'],
 		['name' => 'card#unassignUser', 'url' => '/api/cards/{id}/assignees/{userId}', 'verb' => 'DELETE'],
-		// Contact links carry a CardDAV URI (contains '/' and ':'), so it travels
-		// in the body rather than the path.
+		// The contact's vCard UID can contain '/' and ':', so it travels in the
+		// body rather than the path.
 		['name' => 'card#linkContact', 'url' => '/api/cards/{id}/contacts', 'verb' => 'POST'],
 		['name' => 'card#unlinkContact', 'url' => '/api/cards/{id}/contacts', 'verb' => 'DELETE'],
 
