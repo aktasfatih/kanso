@@ -1071,7 +1071,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 									:size="22"
 									:hide-status="true"
 									:disable-tooltip="true" />
-								<span class="card-modal__assignee-name" :title="c.displayName">{{ c.displayName }}</span>
+								<a
+									class="card-modal__assignee-name card-modal__contact-link"
+									data-contact-open
+									:href="contactHref(c.contactUri)"
+									target="_blank"
+									rel="noopener noreferrer"
+									:title="t('kanso', 'Open {name} in Contacts', { name: c.displayName })">{{ c.displayName }}</a>
 								<!-- Unlinking is ContactService::unlink() -> PERMISSION_EDIT, so
 								     it follows the per-assignee "×" (#10703, #10732). The avatar
 								     and the name - the whole point of the chip - stay. -->
@@ -3629,6 +3635,10 @@ const cardContacts = computed(() =>
 	Array.isArray(cardData.value?.contacts) ? cardData.value.contacts : [],
 )
 const cardContactUris = computed(() => new Set(cardContacts.value.map((c) => c.contactUri)))
+
+function contactHref(contactUri) {
+	return generateUrl('/apps/kanso/contacts/open?uid={uid}', { uid: contactUri })
+}
 
 // Probe Contacts availability once (a search returns [] when disabled, but an
 // empty-query search on an enabled instance also returns [] - so we treat a
@@ -8101,6 +8111,13 @@ async function handleToggleProject({ id: projectId, canEdit }) {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+.card-modal__contact-link {
+	color: inherit;
+}
+.card-modal__contact-link:hover,
+.card-modal__contact-link:focus-visible {
+	text-decoration: underline;
 }
 .card-modal__pill-x {
 	display: inline-flex;

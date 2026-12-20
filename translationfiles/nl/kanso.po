@@ -397,7 +397,7 @@ msgid_plural "%n data rows detected"
 msgstr[0] "%n gegevensrij gevonden"
 msgstr[1] "%n gegevensrijen gevonden"
 
-#: src/components/CardDetail.vue:5159
+#: src/components/CardDetail.vue:5169
 msgid "%n day ago"
 msgid_plural "%n days ago"
 msgstr[0] "%n dag geleden"
@@ -415,7 +415,7 @@ msgid_plural "%n files"
 msgstr[0] "%n bestand"
 msgstr[1] "%n bestanden"
 
-#: src/components/CardDetail.vue:5157
+#: src/components/CardDetail.vue:5167
 msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] "%n uur geleden"
@@ -445,7 +445,7 @@ msgid_plural "%n labels were not created and are missing from the imported cards
 msgstr[0] "%n label is niet aangemaakt en ontbreekt op de geïmporteerde kaarten: alleen bordbeheerders kunnen nieuwe labels toevoegen. Vraag een beheerder om het toe te voegen en stel het daarna in op de kaarten."
 msgstr[1] "%n labels zijn niet aangemaakt en ontbreken op de geïmporteerde kaarten: alleen bordbeheerders kunnen nieuwe labels toevoegen. Vraag een beheerder om ze toe te voegen en stel ze daarna in op de kaarten."
 
-#: src/components/CardDetail.vue:5155
+#: src/components/CardDetail.vue:5165
 msgid "%n minute ago"
 msgid_plural "%n minutes ago"
 msgstr[0] "%n minuut geleden"
@@ -457,7 +457,7 @@ msgid_plural "%n need review"
 msgstr[0] "%n heeft review nodig"
 msgstr[1] "%n hebben review nodig"
 
-#: src/components/CardDetail.vue:3995
+#: src/components/CardDetail.vue:4005
 msgid "%n other reviewer"
 msgid_plural "%n other reviewers"
 msgstr[0] "%n andere beoordelaar"
@@ -475,13 +475,13 @@ msgid_plural "%n points"
 msgstr[0] "%n punt"
 msgstr[1] "%n punten"
 
-#: src/components/CardDetail.vue:1264
+#: src/components/CardDetail.vue:1270
 msgid "%n project"
 msgid_plural "%n projects"
 msgstr[0] "%n project"
 msgstr[1] "%n projecten"
 
-#: src/components/CardDetail.vue:2385
+#: src/components/CardDetail.vue:2391
 msgid "%n reply"
 msgid_plural "%n replies"
 msgstr[0] "%n antwoord"
@@ -2119,7 +2119,7 @@ msgid "Date range (UTC)"
 msgstr ""
 
 #: src/components/BoardSettingsModal.vue:2386
-#: src/components/CardDetail.vue:5350
+#: src/components/CardDetail.vue:5360
 msgid "day"
 msgid_plural "days"
 msgstr[0] "dag"
@@ -3745,7 +3745,7 @@ msgstr "Het doel, de afbakening of de afspraken. Iedereen op dit bord kan het le
 msgid "Jump to the discussion"
 msgstr "Naar de discussie springen"
 
-#: src/components/CardDetail.vue:7246
+#: src/components/CardDetail.vue:7256
 msgid "Jump to the discussion (%n comment)"
 msgid_plural "Jump to the discussion (%n comments)"
 msgstr[0] "Naar de discussie springen (%n reactie)"
@@ -4157,7 +4157,7 @@ msgid "Mon"
 msgstr "ma"
 
 #: src/components/BoardSettingsModal.vue:2388
-#: src/components/CardDetail.vue:5352
+#: src/components/CardDetail.vue:5362
 msgid "month"
 msgid_plural "months"
 msgstr[0] "maand"
@@ -4824,6 +4824,10 @@ msgstr "openen"
 #: src/utils/cardCreatedToast.js
 msgid "Open"
 msgstr "Openen"
+
+#: src/components/CardDetail.vue
+msgid "Open {name} in Contacts"
+msgstr "{name} openen in Contacten"
 
 #: src/components/CardDetail.vue
 msgid "Open as full page"
@@ -5893,7 +5897,7 @@ msgstr "De discussie onder de kaart tonen"
 msgid "Show the discussion panel"
 msgstr "Het discussiepaneel tonen"
 
-#: src/components/CardDetail.vue:7252
+#: src/components/CardDetail.vue:7262
 msgid "Show the discussion panel (%n comment)"
 msgid_plural "Show the discussion panel (%n comments)"
 msgstr[0] "Het discussiepaneel tonen (%n reactie)"
@@ -6741,7 +6745,7 @@ msgid "Wed"
 msgstr "wo"
 
 #: src/components/BoardSettingsModal.vue:2387
-#: src/components/CardDetail.vue:5351
+#: src/components/CardDetail.vue:5361
 msgid "week"
 msgid_plural "weeks"
 msgstr[0] "week"
@@ -6850,7 +6854,7 @@ msgid "wrote"
 msgstr "schreef"
 
 #: src/components/BoardSettingsModal.vue:2389
-#: src/components/CardDetail.vue:5353
+#: src/components/CardDetail.vue:5363
 msgid "year"
 msgid_plural "years"
 msgstr[0] "jaar"

@@ -23,6 +23,8 @@ return [
 		// uniform 404 page. The controller hands the target to the SPA via the
 		// `openCard` initial state.
 		['name' => 'deepLink#card', 'url' => '/card/{id}', 'verb' => 'GET'],
+		// Redirects to the clicking user's own copy of a linked contact.
+		['name' => 'contactLink#open', 'url' => '/contacts/open', 'verb' => 'GET'],
 		['name' => 'cardMoveAlias#resolve', 'url' => '/api/card-navigation/{id}', 'verb' => 'GET'],
 
 		// Public / read-only board share (#3531). UNAUTHENTICATED: `/p/{token}`

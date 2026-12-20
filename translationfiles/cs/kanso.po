@@ -417,7 +417,7 @@ msgstr[0] "Nalezen %n datový řádek"
 msgstr[1] "Nalezeny %n datové řádky"
 msgstr[2] "Nalezeno %n datových řádků"
 
-#: src/components/CardDetail.vue:5159
+#: src/components/CardDetail.vue:5169
 msgid "%n day ago"
 msgid_plural "%n days ago"
 msgstr[0] "Před %n dnem"
@@ -438,7 +438,7 @@ msgstr[0] "%n soubor"
 msgstr[1] "%n soubory"
 msgstr[2] "%n souborů"
 
-#: src/components/CardDetail.vue:5157
+#: src/components/CardDetail.vue:5167
 msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] "Před %n hodinou"
@@ -473,7 +473,7 @@ msgstr[0] "%n štítek se nevytvořil a na importovaných kartách chybí. Nové
 msgstr[1] "%n štítky se nevytvořily a na importovaných kartách chybí. Nové štítky smí přidávat jen správci nástěnky. Požádejte správce o přidání štítků a pak je přiřaďte kartám."
 msgstr[2] "%n štítků se nevytvořilo a na importovaných kartách chybí. Nové štítky smí přidávat jen správci nástěnky. Požádejte správce o přidání štítků a pak je přiřaďte kartám."
 
-#: src/components/CardDetail.vue:5155
+#: src/components/CardDetail.vue:5165
 msgid "%n minute ago"
 msgid_plural "%n minutes ago"
 msgstr[0] "Před %n minutou"
@@ -487,7 +487,7 @@ msgstr[0] "%n čeká na kontrolu"
 msgstr[1] "%n čekají na kontrolu"
 msgstr[2] "%n čeká na kontrolu"
 
-#: src/components/CardDetail.vue:3995
+#: src/components/CardDetail.vue:4005
 msgid "%n other reviewer"
 msgid_plural "%n other reviewers"
 msgstr[0] "%n další kontrolující"
@@ -508,14 +508,14 @@ msgstr[0] "%n b."
 msgstr[1] "%n b."
 msgstr[2] "%n b."
 
-#: src/components/CardDetail.vue:1264
+#: src/components/CardDetail.vue:1270
 msgid "%n project"
 msgid_plural "%n projects"
 msgstr[0] "%n projekt"
 msgstr[1] "%n projekty"
 msgstr[2] "%n projektů"
 
-#: src/components/CardDetail.vue:2385
+#: src/components/CardDetail.vue:2391
 msgid "%n reply"
 msgid_plural "%n replies"
 msgstr[0] "%n odpověď"
@@ -2162,7 +2162,7 @@ msgid "Date range (UTC)"
 msgstr "Rozsah dat (UTC)"
 
 #: src/components/BoardSettingsModal.vue:2386
-#: src/components/CardDetail.vue:5350
+#: src/components/CardDetail.vue:5360
 msgid "day"
 msgid_plural "days"
 msgstr[0] "den"
@@ -3794,7 +3794,7 @@ msgstr "Popište účel nástěnky, její rozsah nebo pravidla. Text si může p
 msgid "Jump to the discussion"
 msgstr "Přejít k diskusi"
 
-#: src/components/CardDetail.vue:7246
+#: src/components/CardDetail.vue:7256
 msgid "Jump to the discussion (%n comment)"
 msgid_plural "Jump to the discussion (%n comments)"
 msgstr[0] "Přejít k diskusi (%n komentář)"
@@ -4207,7 +4207,7 @@ msgid "Mon"
 msgstr "Po"
 
 #: src/components/BoardSettingsModal.vue:2388
-#: src/components/CardDetail.vue:5352
+#: src/components/CardDetail.vue:5362
 msgid "month"
 msgid_plural "months"
 msgstr[0] "měsíc"
@@ -4875,6 +4875,10 @@ msgstr "otevřít"
 #: src/utils/cardCreatedToast.js
 msgid "Open"
 msgstr "Otevřít"
+
+#: src/components/CardDetail.vue
+msgid "Open {name} in Contacts"
+msgstr "Otevřít {name} v Kontaktech"
 
 #: src/components/CardDetail.vue
 msgid "Open as full page"
@@ -5946,7 +5950,7 @@ msgstr "Zobrazit diskusi pod kartou"
 msgid "Show the discussion panel"
 msgstr "Zobrazit panel diskuse"
 
-#: src/components/CardDetail.vue:7252
+#: src/components/CardDetail.vue:7262
 msgid "Show the discussion panel (%n comment)"
 msgid_plural "Show the discussion panel (%n comments)"
 msgstr[0] "Zobrazit panel diskuse (%n komentář)"
@@ -6795,7 +6799,7 @@ msgid "Wed"
 msgstr "St"
 
 #: src/components/BoardSettingsModal.vue:2387
-#: src/components/CardDetail.vue:5351
+#: src/components/CardDetail.vue:5361
 msgid "week"
 msgid_plural "weeks"
 msgstr[0] "týden"
@@ -6905,7 +6909,7 @@ msgid "wrote"
 msgstr "napsal(a)"
 
 #: src/components/BoardSettingsModal.vue:2389
-#: src/components/CardDetail.vue:5353
+#: src/components/CardDetail.vue:5363
 msgid "year"
 msgid_plural "years"
 msgstr[0] "rok"

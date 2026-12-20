@@ -194,6 +194,28 @@ class ContactService {
 	}
 
 	/**
+	 * The URI of the user's address book that holds the contact, or null when
+	 * Contacts is unavailable or the contact is not in any of their address books.
+	 * Address-book URIs are per user (a shared book has its own URI for each sharee).
+	 */
+	public function findAddressBookUri(string $uid, string $contactUri): ?string {
+		if ($contactUri === '' || !$this->isAvailable($uid)) {
+			return null;
+		}
+		foreach ($this->contactsManager->getUserAddressBooks() as $addressBook) {
+			if ($addressBook->isSystemAddressBook()) {
+				continue;
+			}
+			foreach ($addressBook->search($contactUri, ['UID'], []) as $entry) {
+				if ((string)($entry['UID'] ?? '') === $contactUri) {
+					return $addressBook->getUri();
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Validates a submitted contact URI against the address books, returning its
 	 * canonical display name, or null if it resolves to nothing. Matches on the
 	 * contact's UID (the stable identifier we store as `contact_uri`).

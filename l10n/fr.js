@@ -1062,6 +1062,7 @@ OC.L10N.register(
     "Only when a backup fails" : "Uniquement en cas d'échec d'une sauvegarde",
     "open" : "ouvrir",
     "Open" : "Ouvrir",
+    "Open {name} in Contacts" : "Ouvrir {name} dans Contacts",
     "Open as full page" : "Ouvrir en pleine page",
     "Open board" : "Ouvrir le tableau",
     "Open card" : "Ouvrir la carte",

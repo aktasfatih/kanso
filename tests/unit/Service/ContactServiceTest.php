@@ -23,6 +23,7 @@ use OCA\Kanso\Service\PermissionService;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\Contacts\IManager as IContactsManager;
+use OCP\IAddressBook;
 use OCP\IUser;
 use OCP\IUserManager;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -308,6 +309,46 @@ class ContactServiceTest extends TestCase {
 
 		$this->expectException(NotPermittedException::class);
 		$this->service->search(1, 'stranger', 'jane');
+	}
+
+	// ---- findAddressBookUri ------------------------------------------------
+
+	/** @param list<array<string, mixed>> $entries */
+	private function addressBook(string $uri, array $entries, bool $system = false): IAddressBook&MockObject {
+		$book = $this->createMock(IAddressBook::class);
+		$book->method('getUri')->willReturn($uri);
+		$book->method('isSystemAddressBook')->willReturn($system);
+		$book->method('search')->willReturn($entries);
+		return $book;
+	}
+
+	public function testFindAddressBookUriReturnsBookHoldingExactUid(): void {
+		$this->contactsEnabled('alice');
+		$this->contactsManager->method('getUserAddressBooks')->willReturn([
+			$this->addressBook('system', [['UID' => 'urn:uuid:abc']], system: true),
+			$this->addressBook('contacts', [['UID' => 'urn:uuid:abcd']]),
+			$this->addressBook('work_shared_by_bob', [['UID' => 'urn:uuid:abc']]),
+		]);
+
+		self::assertSame('work_shared_by_bob', $this->service->findAddressBookUri('alice', 'urn:uuid:abc'));
+	}
+
+	public function testFindAddressBookUriReturnsNullWhenNotFound(): void {
+		$this->contactsEnabled('alice');
+		$this->contactsManager->method('getUserAddressBooks')->willReturn([
+			$this->addressBook('contacts', []),
+		]);
+
+		self::assertNull($this->service->findAddressBookUri('alice', 'urn:uuid:gone'));
+	}
+
+	public function testFindAddressBookUriReturnsNullWhenContactsAppDisabled(): void {
+		$user = $this->createMock(IUser::class);
+		$this->userManager->method('get')->willReturn($user);
+		$this->appManager->method('isEnabledForUser')->willReturn(false);
+		$this->contactsManager->expects(self::never())->method('getUserAddressBooks');
+
+		self::assertNull($this->service->findAddressBookUri('alice', 'urn:uuid:abc'));
 	}
 
 	private function cardMutation(): \OCA\Kanso\Service\CardMutationService {

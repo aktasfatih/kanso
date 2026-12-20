@@ -1107,6 +1107,7 @@ OC.L10N.register(
     "Only when a backup fails" : "Pouze při selhání zálohování",
     "open" : "otevřít",
     "Open" : "Otevřít",
+    "Open {name} in Contacts" : "Otevřít {name} v Kontaktech",
     "Open as full page" : "Otevřít jako samostatnou stránku",
     "Open board" : "Otevřít nástěnku",
     "Open card" : "Otevřít kartu",
