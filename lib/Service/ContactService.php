@@ -16,6 +16,7 @@ use OCA\Kanso\Db\Change;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\Contacts\IManager as IContactsManager;
+use OCP\IAddressBookEnabled;
 use OCP\IUserManager;
 
 /**
@@ -203,7 +204,8 @@ class ContactService {
 			return null;
 		}
 		foreach ($this->contactsManager->getUserAddressBooks() as $addressBook) {
-			if ($addressBook->isSystemAddressBook()) {
+			if ($addressBook->isSystemAddressBook()
+				|| ($addressBook instanceof IAddressBookEnabled && !$addressBook->isEnabled())) {
 				continue;
 			}
 			foreach ($addressBook->search($contactUri, ['UID'], []) as $entry) {

@@ -24,6 +24,7 @@ use OCP\App\IAppManager;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\Contacts\IManager as IContactsManager;
 use OCP\IAddressBook;
+use OCP\IAddressBookEnabled;
 use OCP\IUser;
 use OCP\IUserManager;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -331,6 +332,20 @@ class ContactServiceTest extends TestCase {
 		]);
 
 		self::assertSame('work_shared_by_bob', $this->service->findAddressBookUri('alice', 'urn:uuid:abc'));
+	}
+
+	public function testFindAddressBookUriSkipsDisabledAddressBook(): void {
+		$this->contactsEnabled('alice');
+		$disabled = $this->createMock(IAddressBookEnabled::class);
+		$disabled->method('getUri')->willReturn('old');
+		$disabled->method('isEnabled')->willReturn(false);
+		$disabled->method('search')->willReturn([['UID' => 'urn:uuid:abc']]);
+		$this->contactsManager->method('getUserAddressBooks')->willReturn([
+			$disabled,
+			$this->addressBook('contacts', [['UID' => 'urn:uuid:abc']]),
+		]);
+
+		self::assertSame('contacts', $this->service->findAddressBookUri('alice', 'urn:uuid:abc'));
 	}
 
 	public function testFindAddressBookUriReturnsNullWhenNotFound(): void {
