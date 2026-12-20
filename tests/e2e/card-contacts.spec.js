@@ -126,7 +126,7 @@ test.describe('Card contacts (#3530)', () => {
 		const res = await page.request.get(new URL(href, BASE).toString(), { maxRedirects: 0 })
 		expect(res.status()).toBe(303)
 		const contactKey = Buffer.from(`${CONTACT_UID}~contacts`).toString('base64')
-		expect(res.headers().location).toContain(`/apps/contacts/direct/contact/${encodeURIComponent(contactKey)}`)
+		expect(res.headers().location).toContain(`/apps/contacts/direct/contact/${contactKey}`)
 
 		const [contactsPage] = await Promise.all([page.context().waitForEvent('page'), link.click()])
 		await contactsPage.waitForURL(/\/apps\/contacts\//, { timeout: 15_000 })
