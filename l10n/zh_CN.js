@@ -1062,6 +1062,7 @@ OC.L10N.register(
     "Only when a backup fails" : "仅在备份失败时",
     "open" : "打开",
     "Open" : "打开",
+    "Open {name} in Contacts" : "在通讯录中打开 {name}",
     "Open as full page" : "以整页方式打开",
     "Open board" : "打开看板",
     "Open card" : "打开卡片",

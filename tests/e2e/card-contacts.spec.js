@@ -110,4 +110,26 @@ test.describe('Card contacts (#3530)', () => {
 			page.locator('.card-modal__assignee-pill', { hasText: CONTACT_FN }),
 		).toBeVisible()
 	})
+
+	test('clicking a linked contact opens it in the Contacts app', async ({ page }) => {
+		await api.post(`/cards/${state.cardId}/contacts`, { contactUri: CONTACT_UID, displayName: CONTACT_FN })
+
+		await ncLogin(page)
+		await page.goto(`${BASE}/index.php/apps/kanso#/board/${state.boardId}/card/${state.cardId}`)
+		await page.waitForSelector('.card-modal', { timeout: 15_000 })
+
+		const link = page.locator('[data-contact-open]', { hasText: CONTACT_FN })
+		await expect(link).toBeVisible()
+		await expect(link).toHaveAttribute('target', '_blank')
+
+		const href = await link.getAttribute('href')
+		const res = await page.request.get(new URL(href, BASE).toString(), { maxRedirects: 0 })
+		expect(res.status()).toBe(303)
+		const contactKey = Buffer.from(`${CONTACT_UID}~contacts`).toString('base64')
+		expect(res.headers().location).toContain(`/apps/contacts/direct/contact/${contactKey}`)
+
+		const [contactsPage] = await Promise.all([page.context().waitForEvent('page'), link.click()])
+		await contactsPage.waitForURL(/\/apps\/contacts\//, { timeout: 15_000 })
+		await expect(contactsPage.getByText(CONTACT_FN).first()).toBeVisible({ timeout: 15_000 })
+	})
 })

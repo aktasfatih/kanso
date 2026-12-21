@@ -1062,6 +1062,7 @@ OC.L10N.register(
     "Only when a backup fails" : "Alleen als een back-up mislukt",
     "open" : "openen",
     "Open" : "Openen",
+    "Open {name} in Contacts" : "{name} openen in Contacten",
     "Open as full page" : "Openen als volledige pagina",
     "Open board" : "Bord openen",
     "Open card" : "Kaart openen",

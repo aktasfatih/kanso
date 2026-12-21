@@ -1062,6 +1062,7 @@ OC.L10N.register(
     "Only when a backup fails" : "Только при сбое резервного копирования",
     "open" : "открыть",
     "Open" : "Открыть",
+    "Open {name} in Contacts" : "Открыть {name} в Контактах",
     "Open as full page" : "Открыть на всю страницу",
     "Open board" : "Открыть доску",
     "Open card" : "Открыть карточку",

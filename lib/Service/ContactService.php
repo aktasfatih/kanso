@@ -16,6 +16,7 @@ use OCA\Kanso\Db\Change;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\Contacts\IManager as IContactsManager;
+use OCP\IAddressBookEnabled;
 use OCP\IUserManager;
 
 /**
@@ -191,6 +192,29 @@ class ContactService {
 				verb: Change::VERB_CONTACT_UNLINKED,
 			);
 		});
+	}
+
+	/**
+	 * The URI of the user's address book that holds the contact, or null when
+	 * Contacts is unavailable or the contact is not in any of their address books.
+	 * Address-book URIs are per user (a shared book has its own URI for each sharee).
+	 */
+	public function findAddressBookUri(string $uid, string $contactUri): ?string {
+		if ($contactUri === '' || !$this->isAvailable($uid)) {
+			return null;
+		}
+		foreach ($this->contactsManager->getUserAddressBooks() as $addressBook) {
+			if ($addressBook->isSystemAddressBook()
+				|| ($addressBook instanceof IAddressBookEnabled && !$addressBook->isEnabled())) {
+				continue;
+			}
+			foreach ($addressBook->search($contactUri, ['UID'], []) as $entry) {
+				if ((string)($entry['UID'] ?? '') === $contactUri) {
+					return $addressBook->getUri();
+				}
+			}
+		}
+		return null;
 	}
 
 	/**

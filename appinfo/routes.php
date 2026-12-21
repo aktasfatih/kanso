@@ -23,6 +23,8 @@ return [
 		// uniform 404 page. The controller hands the target to the SPA via the
 		// `openCard` initial state.
 		['name' => 'deepLink#card', 'url' => '/card/{id}', 'verb' => 'GET'],
+		// Redirects to the clicking user's own copy of a linked contact.
+		['name' => 'contactLink#open', 'url' => '/contacts/open', 'verb' => 'GET'],
 		['name' => 'cardMoveAlias#resolve', 'url' => '/api/card-navigation/{id}', 'verb' => 'GET'],
 
 		// Public / read-only board share (#3531). UNAUTHENTICATED: `/p/{token}`
@@ -175,8 +177,8 @@ return [
 		['name' => 'card#unassignLabel', 'url' => '/api/cards/{id}/labels/{labelId}', 'verb' => 'DELETE'],
 		['name' => 'card#assignUser', 'url' => '/api/cards/{id}/assignees/{userId}', 'verb' => 'PUT'],
 		['name' => 'card#unassignUser', 'url' => '/api/cards/{id}/assignees/{userId}', 'verb' => 'DELETE'],
-		// Contact links carry a CardDAV URI (contains '/' and ':'), so it travels
-		// in the body rather than the path.
+		// The contact's vCard UID can contain '/' and ':', so it travels in the
+		// body rather than the path.
 		['name' => 'card#linkContact', 'url' => '/api/cards/{id}/contacts', 'verb' => 'POST'],
 		['name' => 'card#unlinkContact', 'url' => '/api/cards/{id}/contacts', 'verb' => 'DELETE'],
 

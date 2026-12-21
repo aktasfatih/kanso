@@ -1062,6 +1062,7 @@ OC.L10N.register(
     "Only when a backup fails" : "Yalnızca bir yedekleme başarısız olduğunda",
     "open" : "aç",
     "Open" : "Aç",
+    "Open {name} in Contacts" : "{name} kişisini Kişiler uygulamasında aç",
     "Open as full page" : "Tam sayfa olarak aç",
     "Open board" : "Panoyu aç",
     "Open card" : "Kartı aç",
