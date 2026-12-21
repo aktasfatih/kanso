@@ -11,6 +11,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This file is generated from Conventional Commits by semantic-release — do not edit by hand.
 
+# [0.51.0](https://github.com/aktasfatih/kanso/compare/v0.50.1...v0.51.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* skip disabled address books when opening a linked contact ([eb016ec](https://github.com/aktasfatih/kanso/commit/eb016ecb778b9cf36c57caae56663270daa64196))
+
+
+### Features
+
+* complete the French translation ([616ba95](https://github.com/aktasfatih/kanso/commit/616ba951258edfa9a4de6df62b970e79fb3e6763))
+* open a linked contact in the Contacts app by clicking its name on the card ([48a5853](https://github.com/aktasfatih/kanso/commit/48a5853245c321287fb27ced387b43648879f8d7)), closes [#277](https://github.com/aktasfatih/kanso/issues/277)
+
 ## [0.50.1](https://github.com/aktasfatih/kanso/compare/v0.50.0...v0.50.1) (2026-12-18)
 
 
