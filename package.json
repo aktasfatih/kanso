@@ -60,7 +60,7 @@
     "@commitlint/config-conventional": "^21.2.4",
     "@nextcloud/vite-config": "^2.2.0",
     "@playwright/test": "^1.66.0",
-    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/changelog": "^8.0.0",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^11.0.1",
     "husky": "^9.1.7",
